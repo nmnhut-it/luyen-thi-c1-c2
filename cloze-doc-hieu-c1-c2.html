@@ -19,6 +19,8 @@
     .opt-picked { border-color: #2563eb !important; background: #eff6ff !important; box-shadow: 0 0 0 1px #2563eb; font-weight: 600; }
     mark.evidence { background: #fde68a; padding: 0 .1rem; border-radius: .2rem; }
     .passage p { margin-bottom: .9rem; }
+    button.gap-chip { cursor: pointer; background: transparent; line-height: 1.6; }
+    .gap-chip.is-active { background: #dbeafe; box-shadow: 0 0 0 2px #2563eb; }
   </style>
 </head>
 <body class="text-slate-800 pb-20">
@@ -30,6 +32,8 @@
         <div class="flex flex-wrap gap-x-4 mt-1">
           <a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Ngân hàng 1.000 câu từ vựng &amp; word form</a>
           <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Ngữ âm – Ngữ pháp – Giao tiếp →</a>
+          <a href="nghe-noi-viet-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Nghe – Nói – Viết →</a>
+          <a href="index.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Trang chủ</a>
         </div>
       </div>
       <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs">
@@ -171,7 +175,8 @@ function gapControl(t, g) {
   const mark = st.checked ? (isRight(t, g.n) ? 'is-right' : 'is-wrong') : '';
   if (t.kind === 'mc-cloze') {
     const shown = Number.isInteger(val) ? g.options[val] : '';
-    return `<span class="gap-chip ${mark} rounded">(${g.n}) ${esc(shown) || '&nbsp;&nbsp;&nbsp;&nbsp;'}</span>`;
+    const active = !st.checked && activeGap === g.n ? 'is-active' : '';
+    return `<button type="button" onclick="openGap(${g.n})" class="gap-chip ${mark} ${active} rounded">(${g.n}) ${esc(shown) || '&nbsp;&nbsp;&nbsp;&nbsp;'}</button>`;
   }
   const root = t.kind === 'wf-cloze' ? ` <span class="text-xs font-bold text-slate-500">(${esc(g.root)})</span>` : '';
   return `<span class="whitespace-nowrap"><span class="text-xs font-bold text-blue-700">(${g.n})</span> <input class="gap-input ${mark}" value="${esc(val || '')}" oninput="setAnswer(${g.n}, this.value)" ${st.checked ? 'readonly' : ''}>${root}</span>`;
@@ -214,7 +219,7 @@ function renderCloze(t) {
   const st = testState(t.id);
   const translation = showTranslation ? `<div class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm leading-relaxed">${t.translationVi.split(/\n\s*\n/).map((p) => `<p class="mb-2">${esc(p)}</p>`).join('')}</div>` : '';
   const below = t.kind === 'mc-cloze'
-    ? `<div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">${t.gaps.map((g) => mcQuestion(t, g)).join('')}</div>`
+    ? `<div class="mt-4 ${st.checked ? 'grid' : 'hidden lg:grid'} grid-cols-1 md:grid-cols-2 gap-3">${t.gaps.map((g) => mcQuestion(t, g)).join('')}</div>${st.checked ? '' : gapBar(t)}`
     : (st.checked ? `<div class="mt-4 space-y-2">${t.gaps.map((g) => `<div><span class="text-sm font-bold">Câu ${g.n}</span>${gapExplanation(t, g)}</div>`).join('')}</div>` : '');
   return `<div class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
     <div class="passage text-[15px] leading-8 text-slate-900">${clozePassage(t)}</div>${sourceLine(t)}</div>
@@ -251,10 +256,10 @@ function statementCard(t, s) {
 }
 
 function renderReading(t) {
-  return `<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-    <div class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
+  return `${jumpBar()}<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+    <div id="passage-top" class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
       <div class="passage text-[15px] leading-7 text-slate-900">${t.paragraphs.map((p, i) => readingParagraph(t, p, i)).join('')}</div>${sourceLine(t)}</div>
-    <div class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
+    <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
       <div class="text-xs text-slate-600 bg-white rounded-xl border border-slate-200 p-3"><strong>TRUE:</strong> bài nói đúng như vậy. <strong>FALSE:</strong> bài nói ngược lại. <strong>NOT GIVEN:</strong> bài không nói tới.</div>
       ${t.statements.map((s) => statementCard(t, s)).join('')}</div></div>${vocabTable(t)}`;
 }
@@ -281,13 +286,13 @@ function questionCard(t, q) {
 }
 
 function passageColumn(t) {
-  return `<div class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
+  return `<div id="passage-top" class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
     <div class="passage text-[15px] leading-7 text-slate-900">${t.paragraphs.map((p, i) => readingParagraph(t, p, i)).join('')}</div>${sourceLine(t)}</div>`;
 }
 
 function renderReadingMc(t) {
-  return `<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
-    <div class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">${t.questions.map((q) => questionCard(t, q)).join('')}</div></div>${vocabTable(t)}`;
+  return `${jumpBar()}<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
+    <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">${t.questions.map((q) => questionCard(t, q)).join('')}</div></div>${vocabTable(t)}`;
 }
 
 function headingLabel(t, k) {
@@ -309,10 +314,61 @@ function paragraphMatchCard(t, m, i) {
 
 function renderHeadings(t) {
   const list = t.headings.map((_, k) => `<li class="py-0.5">${headingLabel(t, k)}</li>`).join('');
-  return `<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
-    <div class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
+  return `${jumpBar()}<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
+    <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
       <div class="bg-white rounded-2xl border border-slate-200 p-3 text-xs sm:text-sm"><div class="font-bold mb-1">Danh sách tiêu đề</div><ul>${list}</ul></div>
       ${t.matches.map((m, i) => paragraphMatchCard(t, m, i)).join('')}</div></div>${vocabTable(t)}`;
+}
+
+// ---- phone helpers: a bottom answer bar for multiple-choice cloze, a passage/questions switch for reading ----
+let activeGap = 1;
+let jumpPos = {};
+const PHONE_MAX = 1023;
+
+function gapBar(t) {
+  const st = testState(t.id);
+  const g = t.gaps[activeGap - 1];
+  const opts = g.options.map((o, k) => `<button type="button" onclick="pickGap(${k})" class="opt text-left px-3 py-2 rounded-xl border border-slate-300 text-sm ${st.answers[g.n] === k ? 'opt-picked' : ''}">${LETTERS[k]}. ${esc(o)}</button>`).join('');
+  const nav = (d, label) => `<button type="button" onclick="openGap(${activeGap + d})" class="w-10 h-9 rounded-lg bg-slate-100 font-bold text-lg">${label}</button>`;
+  return `<div class="lg:hidden h-44"></div>
+    <div class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white border-t border-slate-300 shadow-[0_-4px_14px_rgba(0,0,0,.10)] px-3 pt-2 pb-3">
+      <div class="flex items-center justify-between gap-2 mb-2">${nav(-1, '‹')}
+        <div class="text-center leading-tight"><div class="text-sm font-bold">Câu ${g.n}/${t.gaps.length}</div><div class="text-[11px] text-slate-500">Chạm số trong bài để chuyển câu</div></div>${nav(1, '›')}</div>
+      <div class="grid grid-cols-2 gap-2">${opts}</div></div>`;
+}
+
+function openGap(n) {
+  const t = findTest(activeId);
+  activeGap = Math.min(Math.max(n, 1), t.gaps.length);
+  renderView();
+}
+
+function pickGap(k) {
+  const t = findTest(activeId);
+  const st = testState(t.id);
+  if (st.checked) return;
+  st.answers[activeGap] = k;
+  const next = t.gaps.find((g) => g.n > activeGap && !Number.isInteger(st.answers[g.n]));
+  if (next) activeGap = next.n;
+  saveState();
+  renderView();
+  if (window.innerWidth <= PHONE_MAX) document.querySelector('.gap-chip.is-active')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function jumpBar() {
+  return `<div class="xl:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex gap-1 bg-slate-900/95 text-white rounded-full p-1 shadow-xl text-sm font-bold">
+    <button type="button" onclick="jumpTo('passage-top')" class="px-4 py-2 rounded-full hover:bg-slate-700">Bài đọc</button>
+    <button type="button" onclick="jumpTo('questions-top')" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500">Câu hỏi</button></div>`;
+}
+
+/** Jumps between the passage and the questions, returning to where the student was in each. */
+function jumpTo(id) {
+  const other = id === 'passage-top' ? 'questions-top' : 'passage-top';
+  jumpPos[other] = window.scrollY;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const y = jumpPos[id] ?? el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
 function renderView() {
@@ -334,12 +390,14 @@ function renderAll() { renderTabs(); renderList(); renderView(); renderStats(); 
 
 function selectTab(key) {
   activeTab = key;
+  activeGap = 1;
+  jumpPos = {};
   const list = testsOf(key);
   if (!list.some((t) => t.id === activeId)) activeId = list[0]?.id || null;
   showTranslation = false;
   renderAll();
 }
-function selectTest(id) { activeId = id; showTranslation = false; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function selectTest(id) { activeId = id; activeGap = 1; jumpPos = {}; showTranslation = false; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function setAnswer(key, value) {
   const st = testState(activeId);
   if (st.checked) return;

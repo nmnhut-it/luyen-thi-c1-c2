@@ -48,7 +48,15 @@
       border-radius: 9999px;
     }
   </style>
-<style>@media (max-width: 1023px) { header.sticky, .sticky.top-28 { position: static !important; } }</style>
+<style>@media (max-width: 1023px) {
+  header.sticky, .sticky.top-28 { position: static !important; }
+  aside .sticky.top-28 > div:first-child, aside label, #active-part-desc, #pagination-top { display: none !important; }
+  #jump-questions { display: block !important; }
+  #part-sidebar-list { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; padding-bottom: .35rem; -webkit-overflow-scrolling: touch; }
+  #part-sidebar-list > * { flex: 0 0 auto; width: auto !important; margin: 0 !important; white-space: nowrap; gap: .5rem; }
+}
+#jump-questions { display: none; position: fixed; right: 14px; bottom: 16px; z-index: 60; }
+</style>
 </head>
 <body class="text-slate-800 pb-24">
 
@@ -65,7 +73,7 @@
             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40">C1–C2 • Olympic 30/4 • CPE</span>
           </div>
           <p class="text-xs text-slate-400">7 Chuyên Đề Chuyên Sâu • Tự Động Chấm Trắc Nghiệm & Tự Luận • Phân Tích Lỗ Hổng</p>
-          <div class="flex flex-wrap gap-x-4 mt-1"><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Ngân hàng 1.000 câu từ vựng &amp; word form</a><a href="cloze-doc-hieu-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Cloze test &amp; Đọc hiểu →</a></div>
+          <div class="flex flex-wrap gap-x-4 mt-1"><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Ngân hàng 1.000 câu từ vựng &amp; word form</a><a href="cloze-doc-hieu-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Cloze test &amp; Đọc hiểu →</a></div> <a href="nghe-noi-viet-c1-c2.html" class="inline-block mt-1 mr-4 text-xs font-bold text-amber-300 hover:text-amber-200 underline">→ Nghe – Nói – Viết</a> <a href="index.html" class="inline-block mt-1 mr-4 text-xs font-bold text-amber-300 hover:text-amber-200 underline">Trang chủ</a>
         </div>
       </div>
 
@@ -323,8 +331,19 @@
       return (str || "")
         .trim()
         .toLowerCase()
-        .replace(/[.,!?;:'"’]/g, "")
-        .replace(/\s+/g, " ");
+        .replace(/[‘’`]/g, "'")
+        .replace(/\bcan't\b/g, "cannot")
+        .replace(/\bwon't\b/g, "will not")
+        .replace(/\bshan't\b/g, "shall not")
+        .replace(/n't\b/g, " not")
+        .replace(/'re\b/g, " are")
+        .replace(/'ve\b/g, " have")
+        .replace(/'ll\b/g, " will")
+        .replace(/\bi'm\b/g, "i am")
+        .replace(/[.,!?;:'"]/g, "")
+        .replace(/\bcan not\b/g, "cannot")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
     function renderPartSidebar() {
@@ -969,5 +988,6 @@
       renderCurrentQuestions();
     });
   </script>
+<button id="jump-questions" type="button" onclick="document.getElementById('questions-feed').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-full bg-blue-600 text-white text-sm font-bold shadow-xl">Câu hỏi ↓</button>
 </body>
 </html>
