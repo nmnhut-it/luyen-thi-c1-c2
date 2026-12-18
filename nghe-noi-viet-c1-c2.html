@@ -19,6 +19,11 @@
     .prose-model p { margin-bottom: .8rem; }
     details > summary { cursor: pointer; list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
+    /* Phones: larger answer buttons; 16px form fields, since smaller ones make iPhones zoom in on focus. */
+    @media (max-width: 1023px) {
+      input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+      .opt { font-size: 15px !important; padding: .7rem .85rem !important; }
+    }
   </style>
 </head>
 <body class="text-slate-800 pb-24">
@@ -28,14 +33,15 @@
       <p class="hidden sm:block text-xs text-slate-400">Ôn thi HSG &amp; CPE • Nghe có chấm điểm, bài nói và bài viết mẫu kèm giải thích và bản dịch tiếng Việt</p>
       <div class="flex flex-wrap gap-x-4 mt-1">
         <a href="index.html" class="text-xs font-bold text-amber-300 underline">← Trang chủ</a>
-        <a href="cloze-doc-hieu-c1-c2.html" class="text-xs font-bold text-amber-300 underline">Cloze &amp; Đọc hiểu</a>
-        <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="text-xs font-bold text-amber-300 underline">Ngữ âm – Ngữ pháp – Giao tiếp</a>
+        <a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="hidden sm:inline text-xs font-bold text-amber-300 underline">Ngân hàng từ vựng &amp; word form</a>
+        <a href="cloze-doc-hieu-c1-c2.html" class="hidden sm:inline text-xs font-bold text-amber-300 underline">Cloze &amp; Đọc hiểu</a>
+        <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="hidden sm:inline text-xs font-bold text-amber-300 underline">Ngữ âm – Ngữ pháp – Giao tiếp</a>
       </div>
     </div>
     <nav id="tabs" class="max-w-6xl mx-auto px-4 pb-2 flex flex-wrap gap-2"></nav>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 mt-4 grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-5">
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 mt-4 grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-5">
     <aside>
       <select id="task-select" onchange="selectTask(this.value)" class="lg:hidden w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white"></select>
       <div id="task-list" class="hidden lg:block bg-white rounded-2xl border border-slate-200 p-3 space-y-1.5 lg:sticky lg:top-4 lg:max-h-[85vh] overflow-y-auto"></div>
@@ -172,7 +178,21 @@ function listenExplain(t, q) {
 function listenQuestion(t, q) {
   const text = esc(q.text).replace('_____', '<span class="font-bold text-blue-700">_____</span>');
   const body = q.type === 'mc' ? `<div class="grid grid-cols-1 gap-1.5">${mcOptions(t, q)}</div>` : gapField(t, q);
-  return `<div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-sm mb-2"><strong>${q.n}.</strong> ${text}</div>${body}${listenExplain(t, q)}</div>`;
+  return `<div id="lq-${q.n}" class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[15px] mb-2"><strong>${q.n}.</strong> ${text}</div>${body}${listenExplain(t, q)}</div>`;
+}
+
+/** Grade / result row under the last question, so a student never has to scroll back up to grade. */
+function listenActions(t) {
+  const st = taskState(t.id);
+  const list = tasksOf(activeTab);
+  const next = list[list.findIndex((x) => x.id === t.id) + 1];
+  const nextButton = next ? `<button type="button" onclick="selectTask('${esc(next.id)}')" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">Bài tiếp theo →</button>` : '';
+  const body = st.checked
+    ? `<span class="text-sm font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">Kết quả: ${listenScore(t)}/${t.questions.length}</span>
+       <button type="button" onclick="resetTask()" class="text-sm font-semibold px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200">Làm lại</button>${nextButton}`
+    : `<button type="button" onclick="checkTask()" class="text-sm font-bold px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">Chấm bài</button>
+       <span class="text-xs text-slate-500">Câu bỏ trống được tính là sai.</span>`;
+  return `<div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center gap-2">${body}</div>`;
 }
 
 function scriptBlock(t) {
@@ -189,11 +209,12 @@ function renderListening(t) {
   const st = taskState(t.id);
   const score = st.checked ? `<span class="text-sm font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">Kết quả: ${listenScore(t)}/${t.questions.length}</span>` : '';
   const who = `<div class="text-xs text-slate-500 mb-3">Người nói: ${t.speakers.map((s) => esc(s.name)).join(', ')}</div>`;
-  return `<div class="space-y-3"><div class="bg-white rounded-2xl border border-slate-200 p-4">${taskHeader(t, who)}${audioPlayer(t.audio, 'aud-' + t.id)}
-      <div class="flex flex-wrap gap-2 mt-3">${score}<button type="button" onclick="checkTask()" class="text-sm font-bold px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Chấm bài</button>
-      <button type="button" onclick="resetTask()" class="text-sm font-semibold px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200">Làm lại</button></div>
-      <p class="text-[11px] text-slate-400 mt-2">Nội dung phỏng theo: <a class="underline" href="${esc(t.source.url)}" target="_blank" rel="noopener">${esc(t.source.title)}</a> (${esc(t.source.license)}). Giọng đọc do máy tạo.</p></div>
-    ${t.questions.map((q) => listenQuestion(t, q)).join('')}${scriptBlock(t)}${vocabBlock(t)}</div>`;
+  // The player is pinned to the top of the screen, so the student can pause or replay while answering.
+  return `<div class="space-y-3"><div class="bg-white rounded-2xl border border-slate-200 p-4">${taskHeader(t, who)}
+      <div class="flex flex-wrap gap-2">${score}</div>
+      <p class="text-[11px] text-slate-400 mt-1">Nội dung phỏng theo: <a class="underline" href="${esc(t.source.url)}" target="_blank" rel="noopener">${esc(t.source.title)}</a> (${esc(t.source.license)}). Giọng đọc do máy tạo.</p></div>
+    <div class="sticky top-0 z-30 -mx-3 sm:-mx-4 px-3 sm:px-4 py-2 bg-slate-100/95 backdrop-blur"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">${audioPlayer(t.audio, 'aud-' + t.id)}</div></div>
+    ${t.questions.map((q) => listenQuestion(t, q)).join('')}${listenActions(t)}${scriptBlock(t)}${vocabBlock(t)}</div>`;
 }
 
 function vocabBlock(t) {
@@ -207,7 +228,10 @@ function answerListen(n, value) {
   if (st.checked) return;
   st.answers[n] = value;
   saveState();
-  if (typeof value !== 'string') renderView();
+  if (typeof value === 'string') return;
+  // Redraw only this question: redrawing the whole task would recreate the audio player and stop playback.
+  const box = document.getElementById(`lq-${n}`);
+  if (box) box.outerHTML = listenQuestion(t, t.questions.find((q) => q.n === n));
 }
 </script>
 <script>

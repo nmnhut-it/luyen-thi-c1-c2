@@ -48,14 +48,52 @@
       border-radius: 9999px;
     }
   </style>
-<style>@media (max-width: 1023px) {
+<style>
+/* Bank and grammar pages. Injected by assemble_bank.js. Phones and tablets (< 1024px):
+   small header, settings folded behind "Tùy chọn", the parts list as one swipeable row,
+   larger answer buttons, 16px form fields (smaller ones make iPhones zoom in on focus). */
+.q-stem { font-size: 16px; }
+#to-top { display: none; position: fixed; right: 14px; bottom: 18px; z-index: 60; }
+
+@media (max-width: 1023px) {
   header.sticky, .sticky.top-28 { position: static !important; }
-  aside .sticky.top-28 > div:first-child, aside label, #active-part-desc, #pagination-top { display: none !important; }
-  #jump-questions { display: block !important; }
-  #part-sidebar-list { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; padding-bottom: .35rem; -webkit-overflow-scrolling: touch; }
+  header > div:first-child { padding-top: .6rem !important; padding-bottom: .6rem !important; gap: .5rem !important; }
+  header .bg-gradient-to-br, header h1 ~ span, header p.text-slate-400,
+  .page-links > a:not(.home-link), .page-links > div { display: none !important; }
+  header h1 { font-size: 15px !important; line-height: 1.3; }
+
+  main { margin-top: .75rem !important; padding-left: .6rem !important; padding-right: .6rem !important; }
+  #view-bank { gap: .75rem !important; }
+
+  aside .sticky.top-28 { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem !important; }
+  aside .sticky.top-28 > div:first-child, #active-part-desc, #pagination-top, #top-actions { display: none !important; }
+  #part-sidebar-list { order: 1; flex: 1 1 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; padding-bottom: .35rem; -webkit-overflow-scrolling: touch; }
   #part-sidebar-list > * { flex: 0 0 auto; width: auto !important; margin: 0 !important; white-space: nowrap; gap: .5rem; }
+  #m-opts-btn { order: 2; flex: 1 1 0; }
+  #retry-box { order: 3; flex: 1 1 0; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  #mode-box { order: 4; flex: 1 1 100%; margin: 0 !important; padding: .25rem 0 0 !important; border: 0 !important; display: none; }
+  body.m-opts #mode-box { display: block; }
+  #filters-box { display: none !important; }
+  body.m-opts #filters-box { display: grid !important; }
+
+  #view-bank section > div:first-child { padding: .9rem !important; }
+  #view-bank section > div:first-child > div:first-child { padding-bottom: .6rem !important; gap: .25rem !important; }
+  #active-part-title { font-size: 16px !important; }
+
+  #questions-feed > div { padding: 1rem !important; }
+  #questions-feed button[onclick^="handleMCQClick"] { padding: .75rem .9rem !important; font-size: 15px !important; min-height: 48px; }
+  #questions-feed .flex.flex-col.sm\:flex-row { flex-direction: row !important; flex-wrap: wrap; }
+  #questions-feed .flex.flex-col.sm\:flex-row > input { flex: 1 1 100%; }
+  #questions-feed .flex.flex-col.sm\:flex-row > button { flex: 1 1 0; padding-top: .7rem; padding-bottom: .7rem; font-size: 14px; }
+
+  #pagination-bottom { flex-wrap: nowrap !important; }
+  #pagination-bottom > div:first-child > button:first-child,
+  #pagination-bottom > div:last-child > button:last-child { display: none; }
+  #pagination-bottom button { padding: .55rem .8rem !important; font-size: 13px; }
+
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+  #to-top.show { display: block; }
 }
-#jump-questions { display: none; position: fixed; right: 14px; bottom: 16px; z-index: 60; }
 </style>
 </head>
 <body class="text-slate-800 pb-24">
@@ -73,7 +111,7 @@
             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40">C1–C2 • Olympic 30/4 • CPE</span>
           </div>
           <p class="text-xs text-slate-400">7 Chuyên Đề Chuyên Sâu • Tự Động Chấm Trắc Nghiệm & Tự Luận Word Form • Phân Tích Lỗ Hổng</p>
-          <a href="cloze-doc-hieu-c1-c2.html" class="inline-block mt-1 mr-4 text-xs font-bold text-amber-300 hover:text-amber-200 underline">→ Cloze test &amp; Đọc hiểu</a> <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="inline-block mt-1 text-xs font-bold text-amber-300 hover:text-amber-200 underline">→ Ngữ âm – Ngữ pháp – Giao tiếp</a> <a href="nghe-noi-viet-c1-c2.html" class="inline-block mt-1 mr-4 text-xs font-bold text-amber-300 hover:text-amber-200 underline">→ Nghe – Nói – Viết</a> <a href="index.html" class="inline-block mt-1 mr-4 text-xs font-bold text-amber-300 hover:text-amber-200 underline">Trang chủ</a>
+          <div class="page-links flex flex-wrap gap-x-4 gap-y-1 mt-1"><a href="index.html" class="home-link text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Trang chủ</a> <a href="cloze-doc-hieu-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Cloze test &amp; Đọc hiểu</a> <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Ngữ âm – Ngữ pháp – Giao tiếp</a> <a href="nghe-noi-viet-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Nghe – Nói – Viết</a></div>
         </div>
       </div>
 
@@ -107,13 +145,13 @@
     <div class="bg-slate-900 border-t border-slate-800">
       <div class="max-w-7xl mx-auto px-4 flex items-center gap-2 sm:gap-6 text-xs sm:text-sm overflow-x-auto custom-scrollbar">
         <button onclick="switchView('bank')" id="nav-bank" class="py-2.5 px-2 border-b-2 border-amber-400 text-amber-400 font-bold whitespace-nowrap flex items-center gap-1.5">
-          <i class="fa-solid fa-layer-group"></i> 1. Luyện Tập Theo 7 Phần (1.000 Câu)
+          <i class="fa-solid fa-layer-group"></i> <span class="lg:hidden">Luyện tập</span><span class="hidden lg:inline">1. Luyện Tập Theo 7 Phần (1.000 Câu)</span>
         </button>
         <button onclick="switchView('blueprint')" id="nav-blueprint" class="py-2.5 px-2 border-b-2 border-transparent text-slate-300 hover:text-white font-semibold whitespace-nowrap flex items-center gap-1.5">
-          <i class="fa-solid fa-sitemap"></i> 2. Ma Trận Bẫy Từ Vựng & Word Form
+          <i class="fa-solid fa-sitemap"></i> <span class="lg:hidden">Ma trận bẫy</span><span class="hidden lg:inline">2. Ma Trận Bẫy Từ Vựng & Word Form</span>
         </button>
         <button onclick="switchView('analytics')" id="nav-analytics" class="py-2.5 px-2 border-b-2 border-transparent text-slate-300 hover:text-white font-semibold whitespace-nowrap flex items-center gap-1.5">
-          <i class="fa-solid fa-award"></i> 3. Bảng Điểm, Thống Kê & Ôn Câu Sai
+          <i class="fa-solid fa-award"></i> <span class="lg:hidden">Bảng điểm</span><span class="hidden lg:inline">3. Bảng Điểm, Thống Kê & Ôn Câu Sai</span>
         </button>
       </div>
     </div>
@@ -138,7 +176,7 @@
           <div id="part-sidebar-list" class="space-y-1.5"></div>
 
           <!-- Grading Mode Switcher -->
-          <div class="mt-4 pt-4 border-t border-slate-200 space-y-2.5">
+          <div id="mode-box" class="mt-4 pt-4 border-t border-slate-200 space-y-2.5">
             <label class="block text-[11px] font-bold uppercase text-slate-500">Chế độ chấm điểm:</label>
             <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs">
               <button onclick="setGradingMode('instant')" id="mode-instant" class="py-1.5 px-2 rounded-lg font-bold bg-white text-blue-700 shadow-sm transition">
@@ -151,9 +189,10 @@
           </div>
 
           <!-- Retry Wrong Button -->
-          <div class="mt-4 pt-3 border-t border-slate-200">
+          <button id="m-opts-btn" type="button" onclick="toggleOptions()" class="lg:hidden py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-sliders"></i> <span id="m-opts-label">Tùy chọn</span></button>
+          <div id="retry-box" class="mt-4 pt-3 border-t border-slate-200">
             <button onclick="toggleOnlyWrongFilter()" id="btn-only-wrong" class="w-full py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-rotate-left"></i> Luyện lại câu làm sai (<span id="wrong-count-pill">0</span>)
+              <i class="fa-solid fa-rotate-left"></i> <span class="whitespace-nowrap"><span class="hidden sm:inline">Luyện lại câu làm sai</span><span class="sm:hidden">Làm lại câu sai</span> (<span id="wrong-count-pill">0</span>)</span>
             </button>
           </div>
         </div>
@@ -174,7 +213,7 @@
               <p id="active-part-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5">Tuyển tập câu hỏi từ vựng C1/C2, Confusing Words, Collocations, Phrasal Verbs, Idioms và Word Formation nâng cao chuẩn Olympic 30/4 & CPE.</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div id="top-actions" class="flex flex-wrap items-center gap-2 shrink-0">
               <button onclick="gradeCurrentPage()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                 <i class="fa-solid fa-check-double"></i> Chấm trang hiện tại
               </button>
@@ -185,7 +224,7 @@
           </div>
 
           <!-- Filter Controls -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div id="filters-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div>
               <label class="block font-bold text-slate-500 uppercase mb-1">Cấp độ đánh đố</label>
               <select id="filter-level" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:border-blue-600">
@@ -228,6 +267,10 @@
 
         <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm text-xs"></div>
         <div id="questions-feed" class="space-y-4"></div>
+        <div id="page-actions" class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="gradeCurrentPage()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-check-double mr-1"></i> Nộp cả trang</button>
+          <button type="button" onclick="resetCurrentPage()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2.5 rounded-xl text-sm border border-slate-300"><i class="fa-solid fa-eraser mr-1"></i> Làm lại trang này</button>
+          <span class="text-xs text-slate-500">"Nộp cả trang" chấm cả những câu còn bỏ trống (tính là sai).</span></div>
         <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm text-xs"></div>
 
       </section>
@@ -532,7 +575,7 @@
       }
 
       pageItems.forEach((q) => {
-        const st = userResponses[q.id] || { submitted: false, isCorrect: false, choice: null, text: "" };
+        const st = viewState(q.id);
         const card = document.createElement("div");
         card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 transition";
 
@@ -552,12 +595,12 @@
             <div class="mt-3 space-y-2">
               <div class="flex flex-col sm:flex-row gap-2">
                 <input type="text" id="inp-q-${q.id}" value="${escapeHtml(st.text || '')}"
-                  oninput="handleTextDraft(${q.id}, this.value)"
+                  ${st.submitted ? "readonly" : ""} oninput="handleTextDraft(${q.id}, this.value)"
                   onkeydown="if(event.key==='Enter') submitTextQuestion(${q.id})"
                   placeholder="Nhập dạng từ đúng (Word Form)..."
                   class="flex-1 px-3.5 py-2 rounded-xl border ${borderCls} text-sm font-semibold focus:outline-none">
                 <button type="button" onclick="submitTextQuestion(${q.id})"
-                  class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0">
+                  class="${st.submitted ? "hidden " : ""}bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0">
                   Chấm câu này
                 </button>
                 <button type="button" onclick="document.getElementById('hint-q-${q.id}').classList.toggle('hidden')"
@@ -590,7 +633,7 @@
             }
 
             gridHtml += `
-              <button type="button" onclick="handleMCQClick(${q.id}, ${idx})" class="${cls}">
+              <button type="button" ${st.submitted ? "disabled" : ""} onclick="handleMCQClick(${q.id}, ${idx})" class="${cls}">
                 ${icon} <span>${opt}</span>
               </button>
             `;
@@ -605,30 +648,27 @@
             : `<span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded"><i class="fa-solid fa-xmark mr-1"></i>Sai</span>`)
           : "";
 
+        // Card layout (replaced by assemble_bank.js): the "trap" note and the explanation appear only
+        // after answering; "Xem đáp án" sits under the options and counts the question as a miss.
+        const revealed = st.submitted && st.revealed;
+        const badge = revealed
+          ? `<span class="text-[11px] font-bold text-slate-700 bg-slate-200 px-2 py-0.5 rounded"><i class="fa-regular fa-eye mr-1"></i>Đã xem đáp án</span>`
+          : statusBadge;
+        const peek = st.submitted ? "" : `<button type="button" onclick="revealExplanation(${q.id})" class="mt-3 text-xs font-semibold text-slate-500 hover:text-blue-700 underline underline-offset-2">Xem đáp án (tính là câu sai)</button>`;
+        const peekNote = revealed ? `<p class="mb-2 text-xs font-bold text-rose-700">Đã xem đáp án trước khi làm nên câu được tính là sai và sẽ có trong mục "Luyện lại câu làm sai".</p>` : "";
+        const intentNote = q.intent ? `<p class="mb-2 text-xs text-indigo-900"><i class="fa-solid fa-bullseye text-indigo-600 mr-1"></i><strong>Ý định ra đề:</strong> ${q.intent}</p>` : "";
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="mono-code text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-amber-300">#${idFormatted}</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">Phần ${q.part}</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${levelColor}">${q.level} • ${q.source}</span>
-              ${statusBadge}
-            </div>
-            <button type="button" onclick="revealExplanation(${q.id})" class="text-xs font-semibold text-blue-600 hover:underline">
-              <i class="fa-regular fa-eye mr-1"></i> Đáp án & Giải thích
-            </button>
+          <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+            <span class="mono-code text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">#${idFormatted}</span>
+            <span class="hidden sm:inline text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">Phần ${q.part}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${levelColor}">${q.level} • ${q.source}</span>
+            ${badge}
           </div>
-
-          <div class="mb-2.5 inline-flex items-center gap-1.5 text-[11px] bg-indigo-50/80 text-indigo-900 border border-indigo-200 px-2.5 py-1 rounded-lg">
-            <i class="fa-solid fa-bullseye text-indigo-600"></i>
-            <span><strong>Ý định ra đề:</strong> ${q.intent}</span>
-          </div>
-
-          <div class="text-slate-900 text-sm sm:text-base leading-relaxed">${q.prompt}</div>
-
+          <div class="q-stem text-slate-900 leading-relaxed">${q.prompt}</div>
           ${bodyHtml}
-
-          <div id="exp-box-${q.id}" class="${st.submitted ? '' : 'hidden'} mt-3.5 p-3.5 rounded-xl bg-blue-50/90 border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
-            ${q.explanation}
+          ${peek}
+          <div id="exp-box-${q.id}" class="${st.submitted ? '' : 'hidden'} mt-3.5 p-3.5 rounded-xl bg-blue-50/90 border border-blue-200 text-sm text-slate-800 leading-relaxed">
+            ${peekNote}${intentNote}${q.explanation}
           </div>
         `;
 
@@ -988,6 +1028,129 @@
       renderCurrentQuestions();
     });
   </script>
-<button id="jump-questions" type="button" onclick="document.getElementById('questions-feed').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-full bg-blue-600 text-white text-sm font-bold shadow-xl">Câu hỏi ↓</button>
+<script>
+// Student-facing fixes layered over the bank page's own script. Injected by assemble_bank.js
+// after that script, so it runs before DOMContentLoaded and every inline onclick picks up
+// the replaced global functions.
+// 1. "Xem đáp án" before answering counts as a miss (it used to count as a correct answer).
+// 2. An answered question is locked: tapping another option no longer changes the score.
+// 3. "Luyện lại câu làm sai" freezes the list of wrong questions and shows them unanswered, so the
+//    answer is not on screen and a question does not vanish the moment it is answered.
+// 4. The two "clear" buttons ask before erasing work.
+// 5. Phone helpers: settings fold, scroll to the explanation, page change lands on question 1,
+//    back-to-top button.
+var retryIds = null;          // ids frozen when the retry list was opened, or null
+var retryDone = new Set();    // ids answered again since then
+const PHONE_QUERY = '(max-width: 1023px)';
+const EXPLANATION_MARGIN = 160;
+const TO_TOP_AFTER_SCREENS = 1.5;
+
+const isPhone = () => window.matchMedia(PHONE_QUERY).matches;
+const freshState = () => ({ submitted: false, isCorrect: false, choice: null, text: '' });
+const inRetry = (id) => onlyWrongMode && retryIds !== null && retryIds.has(id);
+
+/** What the card shows: a retry question is blank until it is answered again. */
+function viewState(id) {
+  if (inRetry(id) && !retryDone.has(id)) return freshState();
+  return userResponses[id] || freshState();
+}
+
+function isLocked(id) {
+  return !!userResponses[id]?.submitted && !(inRetry(id) && !retryDone.has(id));
+}
+
+function wrongIdsNow() {
+  return new Set(ALL_QUESTIONS.filter((q) => userResponses[q.id]?.submitted && !userResponses[q.id].isCorrect).map((q) => q.id));
+}
+
+/** Common guard for every way of answering: refuse a locked question, mark a retry as answered. */
+function beginAnswer(id) {
+  if (isLocked(id)) return false;
+  if (inRetry(id)) retryDone.add(id);
+  return true;
+}
+
+/** After an instant answer, bring the explanation into view if it opened below the screen. */
+function showExplanation(id) {
+  const box = document.getElementById(`exp-box-${id}`);
+  if (!box || box.classList.contains('hidden')) return;
+  const top = box.getBoundingClientRect().top;
+  if (top > window.innerHeight - EXPLANATION_MARGIN) window.scrollBy({ top: top - window.innerHeight * 0.45, behavior: 'smooth' });
+}
+
+const baseMcq = handleMCQClick;
+handleMCQClick = function (id, idx) {
+  if (!beginAnswer(id)) return;
+  baseMcq(id, idx);
+  showExplanation(id);
+};
+
+const baseText = submitTextQuestion;
+submitTextQuestion = function (id) {
+  if (!beginAnswer(id)) return;
+  baseText(id);
+  showExplanation(id);
+};
+
+revealExplanation = function (id) {
+  const q = ALL_QUESTIONS.find((item) => item.id === id);
+  if (!q || !beginAnswer(id)) return;
+  const isText = q.type === 'text';
+  userResponses[id] = { submitted: true, revealed: true, isCorrect: false, choice: isText ? null : q.correct, text: isText ? q.accepted[0] : '' };
+  saveProgress();
+  updateAllStatsUI();
+  renderCurrentQuestions();
+  showExplanation(id);
+};
+
+const baseToggleWrong = toggleOnlyWrongFilter;
+toggleOnlyWrongFilter = function () {
+  retryIds = onlyWrongMode ? null : wrongIdsNow();
+  retryDone.clear();
+  baseToggleWrong();
+};
+
+const baseStartWrong = startWrongQuestionsPractice;
+startWrongQuestionsPractice = function () {
+  retryIds = wrongIdsNow();
+  retryDone.clear();
+  baseStartWrong();
+};
+
+const baseFiltered = getFilteredQuestions;
+getFilteredQuestions = function () {
+  if (!onlyWrongMode || retryIds === null) return baseFiltered();
+  onlyWrongMode = false;
+  try { return baseFiltered().filter((q) => retryIds.has(q.id)); } finally { onlyWrongMode = true; }
+};
+
+const baseReset = resetCurrentPage;
+resetCurrentPage = function () {
+  if (window.confirm('Xóa các câu đã làm trên trang này để làm lại từ đầu?')) baseReset();
+};
+
+const baseClearAll = clearAllProgress;
+clearAllProgress = function () {
+  if (window.confirm('Xóa toàn bộ kết quả đã làm? Kết quả đã xóa không khôi phục được.')) baseClearAll();
+};
+
+const baseGoToPage = goToPage;
+goToPage = function (p) {
+  baseGoToPage(p);
+  if (!isPhone()) return;
+  const feed = document.getElementById('questions-feed');
+  window.scrollTo({ top: feed.getBoundingClientRect().top + window.scrollY - 12, behavior: 'smooth' });
+};
+
+function toggleOptions() {
+  const open = document.body.classList.toggle('m-opts');
+  document.getElementById('m-opts-label').textContent = open ? 'Đóng tùy chọn' : 'Tùy chọn';
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('to-top')?.classList.toggle('show', window.scrollY > window.innerHeight * TO_TOP_AFTER_SCREENS);
+}, { passive: true });
+</script>
+<button id="to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Lên đầu trang" class="w-12 h-12 rounded-full bg-slate-900/90 text-white text-xl font-bold shadow-xl">↑</button>
 </body>
 </html>

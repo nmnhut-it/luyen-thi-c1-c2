@@ -21,6 +21,11 @@
     .passage p { margin-bottom: .9rem; }
     button.gap-chip { cursor: pointer; background: transparent; line-height: 1.6; }
     .gap-chip.is-active { background: #dbeafe; box-shadow: 0 0 0 2px #2563eb; }
+    /* Phones: larger answer buttons; 16px form fields, since smaller ones make iPhones zoom in on focus. */
+    @media (max-width: 1023px) {
+      input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+      .opt { font-size: 15px !important; padding: .7rem .85rem !important; }
+    }
   </style>
 </head>
 <body class="text-slate-800 pb-20">
@@ -29,11 +34,11 @@
       <div>
         <h1 class="font-extrabold text-sm sm:text-base tracking-tight">CLOZE TEST &amp; ĐỌC HIỂU C1–C2</h1>
         <p class="hidden sm:block text-xs text-slate-400">Ôn thi HSG &amp; CPE • Cloze, True/False/Not Given, trắc nghiệm, nối tiêu đề • Chấm tự động, giải thích và bản dịch tiếng Việt</p>
-        <div class="flex flex-wrap gap-x-4 mt-1">
-          <a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Ngân hàng 1.000 câu từ vựng &amp; word form</a>
-          <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Ngữ âm – Ngữ pháp – Giao tiếp →</a>
-          <a href="nghe-noi-viet-c1-c2.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Nghe – Nói – Viết →</a>
-          <a href="index.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Trang chủ</a>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+          <a href="index.html" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">← Trang chủ</a>
+          <a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="hidden sm:inline text-xs font-bold text-amber-300 hover:text-amber-200 underline">Ngân hàng từ vựng &amp; word form</a>
+          <a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="hidden sm:inline text-xs font-bold text-amber-300 hover:text-amber-200 underline">Ngữ âm – Ngữ pháp – Giao tiếp</a>
+          <a href="nghe-noi-viet-c1-c2.html" class="hidden sm:inline text-xs font-bold text-amber-300 hover:text-amber-200 underline">Nghe – Nói – Viết</a>
         </div>
       </div>
       <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs">
@@ -42,12 +47,16 @@
         <span class="text-slate-400">Đúng:</span> <strong id="right-count" class="text-emerald-400">0</strong>
       </div>
     </div>
-    <nav id="tabs" class="max-w-7xl mx-auto px-4 pb-2 flex flex-wrap gap-2"></nav>
+    <nav id="tabs" class="max-w-7xl mx-auto px-4 pb-2 flex flex-nowrap lg:flex-wrap overflow-x-auto gap-2"></nav>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 mt-5 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 mt-4 lg:mt-5 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4 lg:gap-5">
     <aside>
-      <div id="test-list" class="bg-white rounded-2xl border border-slate-200 p-3 space-y-1.5 lg:sticky lg:top-36 max-h-64 lg:max-h-[75vh] overflow-y-auto"></div>
+      <div class="lg:hidden space-y-1.5">
+        <select id="test-select" onchange="selectTest(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 font-semibold bg-white"></select>
+        <p id="tab-desc" class="text-xs text-slate-500 px-1"></p>
+      </div>
+      <div id="test-list" class="hidden lg:block bg-white rounded-2xl border border-slate-200 p-3 space-y-1.5 lg:sticky lg:top-36 lg:max-h-[75vh] overflow-y-auto"></div>
     </aside>
     <section id="test-view" class="min-w-0"></section>
   </main>
@@ -127,7 +136,7 @@ function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map((tab) => {
     const on = tab.key === activeTab;
     const n = testsOf(tab.key).length;
-    return `<button type="button" onclick="selectTab('${tab.key}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${on ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800'}">${tab.label} <span class="opacity-70">(${n})</span></button>`;
+    return `<button type="button" onclick="selectTab('${tab.key}')" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border ${on ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800'}">${tab.label} <span class="opacity-70">(${n})</span></button>`;
   }).join('');
 }
 
@@ -142,6 +151,13 @@ function renderList() {
       <div class="text-[11px] text-slate-500 mt-0.5">${esc(t.level)} • ${esc(t.topic)}</div></button>`;
   }).join('');
   document.getElementById('test-list').innerHTML = `<p class="text-[11px] text-slate-500 px-1 pb-1">${tab.desc}</p>${items || '<p class="text-xs text-slate-400 p-2">Chưa có bài.</p>'}`;
+  // Phones get the same list as a dropdown instead of a scroll box inside the page.
+  document.getElementById('test-select').innerHTML = testsOf(activeTab).map((t, i) => {
+    const st = testState(t.id);
+    const done = st.checked ? ` – ${scoreOf(t)}/${itemCount(t)}` : '';
+    return `<option value="${esc(t.id)}" ${t.id === activeId ? 'selected' : ''}>${i + 1}. ${esc(t.title)} (${esc(t.level)})${done}</option>`;
+  }).join('');
+  document.getElementById('tab-desc').textContent = tab.desc;
 }
 
 function sourceLine(t) {
@@ -152,7 +168,7 @@ function sourceLine(t) {
 function vocabTable(t) {
   const rows = (t.vocab || []).map((v) => `<tr class="border-t border-slate-100"><td class="py-1 pr-3 font-semibold">${esc(v.word)}</td><td class="py-1 pr-3 text-slate-500">${esc(v.pos)}</td><td class="py-1 pr-3 text-slate-600">${esc(v.ipa)}</td><td class="py-1">${esc(v.meaningVi)}</td></tr>`).join('');
   return `<details class="mt-4 bg-white rounded-2xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold text-sm">Từ vựng trong bài (${(t.vocab || []).length})</summary>
-    <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm mt-2">${rows}</table></div></details>`;
+    <div class="overflow-x-auto"><table class="w-full text-sm mt-2">${rows}</table></div></details>`;
 }
 
 function headerCard(t) {
@@ -196,7 +212,7 @@ function gapExplanation(t, g) {
   const st = testState(t.id);
   if (!st.checked) return '';
   const key = t.kind === 'mc-cloze' ? g.options[g.answer] : g.accepted.join(' / ');
-  return `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm space-y-1">
+  return `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm space-y-1">
     <div><strong>Đáp án:</strong> <strong class="text-emerald-800">${esc(key)}</strong></div>
     <div>${esc(g.explanationVi)}</div>
     <div class="text-slate-600"><strong>Dịch:</strong> <em>${esc(g.translationVi)}</em></div></div>`;
@@ -205,7 +221,7 @@ function gapExplanation(t, g) {
 function mcQuestion(t, g) {
   const st = testState(t.id);
   const opts = g.options.map((o, k) => {
-    let cls = 'opt text-left px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm';
+    let cls = 'opt text-left px-3 py-2 rounded-xl border border-slate-300 text-sm';
     if (st.checked && k === g.answer) cls += ' is-right';
     else if (st.checked && st.answers[g.n] === k) cls += ' is-wrong';
     else if (st.answers[g.n] === k) cls += ' opt-picked';
@@ -221,9 +237,9 @@ function renderCloze(t) {
   const below = t.kind === 'mc-cloze'
     ? `<div class="mt-4 ${st.checked ? 'grid' : 'hidden lg:grid'} grid-cols-1 md:grid-cols-2 gap-3">${t.gaps.map((g) => mcQuestion(t, g)).join('')}</div>${st.checked ? '' : gapBar(t)}`
     : (st.checked ? `<div class="mt-4 space-y-2">${t.gaps.map((g) => `<div><span class="text-sm font-bold">Câu ${g.n}</span>${gapExplanation(t, g)}</div>`).join('')}</div>` : '');
-  return `<div class="bg-white rounded-2xl border border-slate-200 p-5">${headerCard(t)}
+  return `<div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">${headerCard(t)}
     <div class="passage text-[15px] leading-8 text-slate-900">${clozePassage(t)}</div>${sourceLine(t)}</div>
-    ${translation}${below}${vocabTable(t)}`;
+    <div class="mt-3">${bottomActions(t)}</div>${translation}${below}${vocabTable(t)}`;
 }
 
 function readingParagraph(t, para, i) {
@@ -247,12 +263,12 @@ function statementCard(t, s) {
     else if (st.answers[s.n] === opt) cls += ' opt-picked';
     return `<button type="button" ${st.checked ? 'disabled' : ''} onclick="setAnswer(${s.n}, '${opt}')" class="${cls}">${opt}</button>`;
   }).join('');
-  const exp = st.checked ? `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm space-y-1">
+  const exp = st.checked ? `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm space-y-1">
       <div><strong>Đáp án:</strong> <strong class="text-emerald-800">${s.answer}</strong></div>
       <div>${esc(s.explanationVi)}</div>
       ${s.evidence ? `<button type="button" onclick="focusEvidence(${s.n})" class="text-blue-700 font-semibold underline">Tìm câu trả lời trong bài</button>` : ''}</div>` : '';
   return `<div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-sm mb-2"><strong>${s.n}.</strong> ${esc(s.text)}</div>
-    <div class="flex flex-wrap gap-2">${btns}</div>${exp}</div>`;
+    <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">${btns}</div>${exp}</div>`;
 }
 
 function renderReading(t) {
@@ -261,11 +277,11 @@ function renderReading(t) {
       <div class="passage text-[15px] leading-7 text-slate-900">${t.paragraphs.map((p, i) => readingParagraph(t, p, i)).join('')}</div>${sourceLine(t)}</div>
     <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
       <div class="text-xs text-slate-600 bg-white rounded-xl border border-slate-200 p-3"><strong>TRUE:</strong> bài nói đúng như vậy. <strong>FALSE:</strong> bài nói ngược lại. <strong>NOT GIVEN:</strong> bài không nói tới.</div>
-      ${t.statements.map((s) => statementCard(t, s)).join('')}</div></div>${vocabTable(t)}`;
+      ${t.statements.map((s) => statementCard(t, s)).join('')}${bottomActions(t)}</div></div>${vocabTable(t)}`;
 }
 
 function explainBox(answerHtml, explanationVi, n, hasEvidence) {
-  return `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm space-y-1">
+  return `<div class="mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-sm space-y-1">
     <div><strong>Đáp án:</strong> <strong class="text-emerald-800">${answerHtml}</strong></div>
     <div>${esc(explanationVi)}</div>
     ${hasEvidence ? `<button type="button" onclick="focusEvidence(${n})" class="text-blue-700 font-semibold underline">Tìm câu trả lời trong bài</button>` : ''}</div>`;
@@ -274,7 +290,7 @@ function explainBox(answerHtml, explanationVi, n, hasEvidence) {
 function questionCard(t, q) {
   const st = testState(t.id);
   const opts = q.options.map((o, k) => {
-    let cls = 'opt text-left px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm';
+    let cls = 'opt text-left px-3 py-2 rounded-xl border border-slate-300 text-sm';
     if (st.checked && k === q.answer) cls += ' is-right';
     else if (st.checked && st.answers[q.n] === k) cls += ' is-wrong';
     else if (st.answers[q.n] === k) cls += ' opt-picked';
@@ -292,7 +308,7 @@ function passageColumn(t) {
 
 function renderReadingMc(t) {
   return `${jumpBar()}<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
-    <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">${t.questions.map((q) => questionCard(t, q)).join('')}</div></div>${vocabTable(t)}`;
+    <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">${t.questions.map((q) => questionCard(t, q)).join('')}${bottomActions(t)}</div></div>${vocabTable(t)}`;
 }
 
 function headingLabel(t, k) {
@@ -308,7 +324,7 @@ function paragraphMatchCard(t, m, i) {
   const options = t.headings.map((h, k) => `<option value="${k}" ${val === k ? 'selected' : ''}>${ROMAN[k]}. ${esc(h)}</option>`).join('');
   const exp = st.checked ? explainBox(headingLabel(t, m.heading), m.explanationVi, n, true) : '';
   return `<div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-sm font-bold mb-2">Đoạn ${String.fromCharCode(65 + i)}</div>
-    <select ${st.checked ? 'disabled' : ''} onchange="setAnswer(${n}, this.value === '' ? undefined : Number(this.value))" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-2 py-1.5 ${mark}">
+    <select ${st.checked ? 'disabled' : ''} onchange="setAnswer(${n}, this.value === '' ? undefined : Number(this.value))" class="w-full text-sm border border-slate-300 rounded-lg px-2 py-1.5 ${mark}">
       <option value="">— Chọn tiêu đề —</option>${options}</select>${exp}</div>`;
 }
 
@@ -316,8 +332,8 @@ function renderHeadings(t) {
   const list = t.headings.map((_, k) => `<li class="py-0.5">${headingLabel(t, k)}</li>`).join('');
   return `${jumpBar()}<div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${passageColumn(t)}
     <div id="questions-top" class="space-y-3 xl:sticky xl:top-36 xl:max-h-[78vh] xl:overflow-y-auto">
-      <div class="bg-white rounded-2xl border border-slate-200 p-3 text-xs sm:text-sm"><div class="font-bold mb-1">Danh sách tiêu đề</div><ul>${list}</ul></div>
-      ${t.matches.map((m, i) => paragraphMatchCard(t, m, i)).join('')}</div></div>${vocabTable(t)}`;
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 text-sm"><div class="font-bold mb-1">Danh sách tiêu đề</div><ul>${list}</ul></div>
+      ${t.matches.map((m, i) => paragraphMatchCard(t, m, i)).join('')}${bottomActions(t)}</div></div>${vocabTable(t)}`;
 }
 
 // ---- phone helpers: a bottom answer bar for multiple-choice cloze, a passage/questions switch for reading ----
@@ -330,11 +346,30 @@ function gapBar(t) {
   const g = t.gaps[activeGap - 1];
   const opts = g.options.map((o, k) => `<button type="button" onclick="pickGap(${k})" class="opt text-left px-3 py-2 rounded-xl border border-slate-300 text-sm ${st.answers[g.n] === k ? 'opt-picked' : ''}">${LETTERS[k]}. ${esc(o)}</button>`).join('');
   const nav = (d, label) => `<button type="button" onclick="openGap(${activeGap + d})" class="w-10 h-9 rounded-lg bg-slate-100 font-bold text-lg">${label}</button>`;
-  return `<div class="lg:hidden h-44"></div>
+  // Once every gap has an answer, the hint line becomes the "Chấm bài" button.
+  const allPicked = t.gaps.every((x) => Number.isInteger(st.answers[x.n]));
+  const second = allPicked
+    ? `<button type="button" onclick="checkTest()" class="mt-1 px-5 py-1 rounded-lg bg-blue-600 text-white text-sm font-bold">Chấm bài</button>`
+    : `<div class="text-[11px] text-slate-500">Chạm số trong bài để chuyển câu</div>`;
+  return `<div class="lg:hidden h-48"></div>
     <div class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white border-t border-slate-300 shadow-[0_-4px_14px_rgba(0,0,0,.10)] px-3 pt-2 pb-3">
       <div class="flex items-center justify-between gap-2 mb-2">${nav(-1, '‹')}
-        <div class="text-center leading-tight"><div class="text-sm font-bold">Câu ${g.n}/${t.gaps.length}</div><div class="text-[11px] text-slate-500">Chạm số trong bài để chuyển câu</div></div>${nav(1, '›')}</div>
+        <div class="text-center leading-tight"><div class="text-sm font-bold">Câu ${g.n}/${t.gaps.length}</div>${second}</div>${nav(1, '›')}</div>
       <div class="grid grid-cols-2 gap-2">${opts}</div></div>`;
+}
+
+/** Grade / result row under the questions, so a student never has to scroll back up to grade. */
+function bottomActions(t) {
+  const st = testState(t.id);
+  const list = testsOf(activeTab);
+  const next = list[list.findIndex((x) => x.id === t.id) + 1];
+  const nextButton = next ? `<button type="button" onclick="selectTest('${esc(next.id)}')" class="text-sm font-bold px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">Bài tiếp theo →</button>` : '';
+  const body = st.checked
+    ? `<span class="text-sm font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">Kết quả: ${scoreOf(t)}/${itemCount(t)}</span>
+       <button type="button" onclick="resetTest()" class="text-sm font-semibold px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200">Làm lại</button>${nextButton}`
+    : `<button type="button" onclick="checkTest()" class="text-sm font-bold px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">Chấm bài</button>
+       <span class="text-xs text-slate-500">Câu bỏ trống được tính là sai.</span>`;
+  return `<div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center gap-2">${body}</div>`;
 }
 
 function openGap(n) {
