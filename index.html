@@ -1,41 +1,598 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luyện thi tiếng Anh C1–C2 (HSG, CPE)</title>
-  <meta name="description" content="Bài luyện tiếng Anh C1–C2 có chấm tự động, giải thích và bản dịch tiếng Việt.">
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện thi tiếng Anh C1–C2</title>
+<meta name="description" content="Bài luyện cho kỳ thi học sinh giỏi, Olympic 30/4 và CPE. Câu hỏi được chấm ngay, có giải thích và bản dịch tiếng Việt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318202f'/%3E%3Ctext x='16' y='21.5' font-family='sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EC1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,700&display=swap">
+<style>
+/* One stylesheet for every page of the C1–C2 practice site. page.js inlines it into each page.
+   Two kinds of screen: "list" screens (normal page with the top bar) and "work" screens
+   (body.focus: a full-height app with a bar, one or two scrolling panes and a dock of buttons). */
+:root {
+  --ink: #18202f; --ink-2: #47526a; --ink-3: #667085; --line: #e0e5ee; --bg: #f5f7fb; --card: #fff;
+  --ok: #14753a; --ok-line: #7cc79a; --ok-bg: #e8f6ed; --bad: #b8241f; --bad-line: #eba5a1; --bad-bg: #fdeeed;
+  --note: #7a4b00; --note-bg: #fff7e0; --acc: #1f57d6; --acc-deep: #17439f; --acc-bg: #eaf0fe;
+  --ui: 'Be Vietnam Pro', system-ui, 'Segoe UI', sans-serif;
+  --read: 'Literata', Georgia, 'Times New Roman', serif;
+  --ipa: 'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif;
+  --r: 14px; --bar: 60px;
+}
+[data-area=reading] { --acc: #0b6b80; --acc-deep: #08505f; --acc-bg: #e3f3f6; }
+[data-area=grammar] { --acc: #6438c9; --acc-deep: #4b2899; --acc-bg: #f0ebfd; }
+[data-area=skills]  { --acc: #b54708; --acc-deep: #8a3506; --acc-bg: #fdf0e6; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.55 var(--ui); color: var(--ink); background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; text-align: inherit; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.25em; }
+.ipa { font-family: var(--ipa); }
+.muted { color: var(--ink-3); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- top bar, phone tab bar ---- */
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
+.topbar > div { max-width: 1120px; height: var(--bar); margin: auto; padding: 0 20px; display: flex; align-items: center; gap: 28px; }
+.brand { font-weight: 700; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand b { background: var(--ink); color: #fff; font-size: 13px; padding: 5px 8px; border-radius: 8px; }
+.topnav { display: flex; gap: 4px; margin-left: auto; height: 100%; }
+.topnav a { display: flex; align-items: center; padding: 0 14px; font-weight: 500; font-size: 15px; color: var(--ink-2); }
+.topnav a:hover { color: var(--ink); }
+.topnav a[aria-current] { color: var(--acc); font-weight: 600; background: linear-gradient(var(--acc) 0 0) bottom / 100% 3px no-repeat; }
+.tabbar { display: none; }
+
+/* ---- list screens ---- */
+main { max-width: 1120px; margin: auto; padding: 36px 20px 72px; }
+.crumb { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; font-size: 15px; min-height: 40px; margin-bottom: 4px; }
+.crumb:hover { color: var(--acc); }
+h1 { font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; line-height: 1.35; font-weight: 700; margin: 34px 0 14px; }
+.lead { color: var(--ink-2); max-width: 62ch; margin-top: 8px; font-size: 17px; text-wrap: pretty; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; transition: border-color .15s, box-shadow .15s; }
+a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .07); }
+.tile h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
+.tile h3 small { font-weight: 400; font-size: 14px; color: var(--ink-3); margin-left: 6px; }
+.tile p { color: var(--ink-2); font-size: 15px; margin: 4px 0 16px; }
+.meter { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.meter i { flex: 1; height: 6px; border-radius: 6px; background: #e8ecf3; overflow: hidden; }
+.meter i::before { content: ''; display: block; height: 100%; width: var(--v, 0%); background: var(--acc); border-radius: 6px; }
+
+.quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.quick a { display: flex; align-items: center; gap: 16px; border-radius: var(--r); padding: 18px 20px; border: 1px solid var(--line); background: var(--card); }
+.quick a > .ic { width: 26px; height: 26px; color: var(--acc); }
+.quick b { display: block; font-weight: 600; font-size: 17px; }
+.quick span { color: var(--ink-2); font-size: 15px; }
+.quick a:hover { border-color: var(--acc); }
+.quick a.solid { background: var(--acc); border-color: var(--acc); color: #fff; }
+.quick a.solid .ic, .quick a.solid span { color: #fff; }
+.quick a.solid:hover { background: var(--acc-deep); }
+.quick a.off { pointer-events: none; }
+.quick a.off b, .quick a.off .ic { color: var(--ink-3); }
+
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.set { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.set b { display: block; font-weight: 600; }
+.set span { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.set:hover { border-color: var(--acc); }
+.set.next { border-color: var(--acc); background: var(--acc-bg); }
+.set.next span { color: var(--acc-deep); }
+.set.good { background: var(--ok-bg); border-color: var(--ok-line); }
+.set.good span { color: var(--ok); }
+.set.weak { background: var(--note-bg); border-color: #ecd08a; }
+.set.weak span { color: var(--note); }
+
+.rows { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.rows > a, .rows > button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; min-height: 60px; border-top: 1px solid var(--line); }
+.rows > :first-child { border-top: 0; }
+.rows > a:hover, .rows > button:hover { background: var(--acc-bg); }
+.rows .no { width: 26px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+.rows .what { flex: 1; min-width: 0; }
+.rows .what b { display: block; font-weight: 600; line-height: 1.35; }
+.rows .what span { font-size: 14px; color: var(--ink-3); }
+.badge { font-size: 14px; font-weight: 600; border-radius: 8px; padding: 3px 9px; white-space: nowrap; font-variant-numeric: tabular-nums; background: #eef1f6; color: var(--ink-2); }
+.badge.good { background: var(--ok-bg); color: var(--ok); }
+.badge.weak { background: var(--note-bg); color: var(--note); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.now { background: var(--acc-bg); color: var(--acc-deep); }
+
+.opts { margin: 18px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.opts > summary { padding: 13px 18px; min-height: 50px; }
+.opts > div { padding: 4px 18px 18px; display: grid; gap: 16px 32px; grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; }
+.field > span { display: block; font-size: 14px; color: var(--ink-3); margin-bottom: 6px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #eef1f6; border-radius: 10px; padding: 4px; }
+.seg button { padding: 7px 13px; border-radius: 7px; font-size: 15px; font-weight: 500; color: var(--ink-2); min-height: 38px; }
+.seg button[aria-pressed=true] { background: #fff; color: var(--acc-deep); font-weight: 600; box-shadow: 0 1px 3px rgb(24 32 47 / .16); }
+
+details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: ''; margin-left: auto; width: 9px; height: 9px; border: solid var(--ink-3); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s; flex: none; }
+details[open] > summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; background: #eef1f6; color: var(--ink); white-space: nowrap; }
+.btn:hover { background: #e2e7f0; }
+.btn.main { background: var(--acc); color: #fff; }
+.btn.main:hover { background: var(--acc-deep); }
+.btn.plain { background: none; color: var(--ink-2); padding: 0 12px; }
+.btn.plain:hover { color: var(--ink); background: #eef1f6; }
+.pane .btn.narrow { margin: 8px 0 24px; }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
+.link { color: var(--acc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.foot { margin-top: 40px; color: var(--ink-3); font-size: 14px; max-width: 75ch; }
+.foot button { text-decoration: underline; text-underline-offset: 3px; }
+.empty { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 32px 24px; margin-top: 24px; }
+.empty .btn { margin-top: 16px; }
+
+/* ---- work screens ---- */
+.focus { overflow: hidden; }
+.focus .topbar, .focus .tabbar { display: none; }
+.focus main { max-width: none; padding: 0; }
+.work { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--card); }
+.fbar { display: flex; align-items: center; gap: 12px; min-height: var(--bar); padding: 6px 20px 6px 10px; border-bottom: 1px solid var(--line); }
+.fbar .back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink-2); flex: none; }
+.fbar .back:hover { background: #eef1f6; }
+.fbar .ttl { flex: 1; min-width: 0; line-height: 1.3; }
+.fbar .ttl b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbar .ttl span { font-size: 14px; color: var(--ink-3); }
+.fbar .count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.under { min-height: 0; }
+.strip { display: flex; gap: 4px; padding: 10px 20px 0; max-width: 780px; margin: auto; }
+.strip button { flex: 1; min-width: 0; height: 22px; padding: 7px 0; }
+.strip button::before { content: ''; display: block; height: 8px; border-radius: 4px; background: #e3e8f0; }
+.strip [aria-current]::before { background: var(--acc); }
+.strip [aria-current].ok::before, .strip [aria-current].bad::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink-3); }
+.strip .picked:not([aria-current])::before { background: #a9b6cc; }
+.strip .ok::before { background: #35a562 !important; }
+.strip .bad::before { background: #dc5a54 !important; }
+.strip.many { gap: 2px; }
+
+.panes { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: 0; }
+.panes.one { grid-template-columns: minmax(0, 1fr); }
+.pane { overflow: auto; overscroll-behavior: contain; padding: 30px 40px 48px; scrollbar-width: thin; }
+.pane + .pane { border-left: 1px solid var(--line); background: #fafbfd; }
+.panes.one .pane > *, .fit { max-width: 740px; margin-left: auto; margin-right: auto; }
+.dock { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--line); background: var(--card); min-height: 68px; }
+.dock .fill { flex: 1; color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.dock .fill b { color: var(--ink); font-size: 17px; }
+.dock.mid { justify-content: center; }
+.dock.mid > div { width: 100%; max-width: 740px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.switch { display: none; }
+
+/* ---- questions ---- */
+.task { color: var(--ink-3); font-size: 15px; margin-bottom: 10px; }
+.stem { font-size: 21px; line-height: 1.6; text-wrap: pretty; }
+.stem p + p { margin-top: 10px; }
+.stem .ctx { font-size: 17px; color: var(--ink-2); padding-left: 14px; border-left: 3px solid var(--line); margin-bottom: 16px; }
+.stem .kw { display: inline-block; font-weight: 700; background: var(--acc-bg); color: var(--acc-deep); border-radius: 8px; padding: 2px 12px; font-size: 18px; }
+.stem u, .choice u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.stem sup { font-weight: 700; color: var(--acc); font-size: .65em; }
+.blank { display: inline-block; min-width: 4.4em; border-bottom: 2px solid var(--ink-3); line-height: 1.15; text-align: center; }
+.blank.filled { min-width: 0; border-color: var(--ok); color: var(--ok); font-weight: 600; padding: 0 .15em; }
+.choices { display: grid; gap: 10px; margin-top: 24px; }
+.choices.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 16px; border: 1.5px solid #d3dae6; border-radius: 12px; background: #fff; font-size: 17px; line-height: 1.45; }
+.choice > b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #eef1f6; color: var(--ink-2); font-size: 14px; font-weight: 600; display: grid; place-items: center; }
+.choice > span { flex: 1; }
+.choice:hover:enabled { border-color: var(--acc); }
+.choice.picked { border-color: var(--acc); background: var(--acc-bg); }
+.choice.picked > b { background: var(--acc); color: #fff; }
+.choice.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+.choice.ok > b { background: var(--ok); color: #fff; }
+.choice.bad { border-color: var(--bad-line); background: var(--bad-bg); }
+.choice.bad > b { background: var(--bad); color: #fff; }
+.typed { width: 100%; margin-top: 24px; border: 1.5px solid #b9c3d4; border-radius: 12px; min-height: 58px; padding: 10px 16px; font-size: 19px; background: #fff; }
+.typed:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-bg); }
+.typed.ok { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.typed.bad { border-color: var(--bad-line); background: var(--bad-bg); color: var(--bad); }
+.hint { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.hint > summary { display: inline-flex; color: var(--acc-deep); min-height: 40px; }
+.hint > summary::after { display: none; }
+.hint > div { background: var(--note-bg); color: var(--note); border-radius: 10px; padding: 10px 14px; }
+
+/* ---- explanation ---- */
+.ex { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 16px; }
+.verdict { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.key { font-size: 19px; line-height: 1.5; }
+.key b { font-weight: 700; margin-right: 6px; }
+.key i { font-style: normal; font-size: 15px; color: var(--ink-3); margin-right: 6px; }
+.key .ipa { font-size: 16px; color: var(--ink-2); }
+.ex dl { display: grid; gap: 14px; margin-top: 16px; }
+.ex dt { font-size: 14px; color: var(--ink-3); margin-bottom: 2px; }
+.ex dd ul { list-style: none; display: grid; gap: 8px; }
+.ex dd li { line-height: 1.5; }
+.ex .fam { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.ex mark, mark.ev { background: #ffe9a3; color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* ---- result ---- */
+.result { text-align: center; padding: 18px 0 6px; }
+.result .big { font-size: 56px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.result .big small { font-size: 28px; color: var(--ink-3); font-weight: 600; }
+.result p { color: var(--ink-2); margin-top: 6px; text-wrap: balance; }
+.result .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 24px 0 32px; }
+
+/* ---- passages ---- */
+.passage { font: 400 18.5px/1.75 var(--read); }
+.passage > p { margin-bottom: 1.1em; }
+.passage .pl { font: 700 14px/1 var(--ui); color: var(--acc); margin-right: 8px; }
+.pane h2 { margin: 0 0 6px; font-size: 25px; line-height: 1.3; }
+.meta { color: var(--ink-3); font-size: 15px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.src { font-size: 13.5px; color: var(--ink-3); margin: 22px 0; }
+.src a { text-decoration: underline; }
+.vi { font-family: var(--ui); font-size: 16px; line-height: 1.65; color: #5c3b00; background: var(--note-bg); border-radius: 10px; padding: 12px 16px; margin-bottom: 1.2em; }
+.vi p + p { margin-top: .8em; }
+.gap { display: inline-block; font: 600 16.5px/1.4 var(--ui); min-width: 5.4em; min-height: 32px; padding: 3px 12px; margin: 0 2px; border: 1.5px solid #b9c3d4; border-radius: 9px; background: #fff; text-align: left; }
+.gap em { font-style: normal; color: var(--acc); margin-right: 6px; font-size: 14px; }
+.gap.on { border-color: var(--acc); background: var(--acc-bg); box-shadow: 0 0 0 3px var(--acc-bg); }
+.gap.set { border-color: var(--acc); }
+.gap.ok, .fillin.ok input { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); }
+.gap.bad, .fillin.bad input { border-color: var(--bad-line); background: var(--bad-bg); color: var(--bad); }
+.gap s, .fillin s { text-decoration-thickness: 1.5px; }
+.fixed { font: 600 16.5px/1.4 var(--ui); color: var(--ok); margin-left: 4px; }
+.fillin { white-space: nowrap; font: 500 16.5px/1.4 var(--ui); }
+.fillin em { font-style: normal; font-weight: 600; color: var(--acc); font-size: 14px; }
+.fillin input { width: 8.6em; min-height: 36px; padding: 2px 10px; margin: 0 2px; border: 1.5px solid #b9c3d4; border-radius: 9px; background: #fff; font-weight: 600; }
+.fillin input:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-bg); }
+.fillin.bad { white-space: normal; }
+.fillin b { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+
+.q { padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+.q:first-child, .intro + .q { border-top: 0; }
+.q:first-child { padding-top: 0; }
+.q > p { font-size: 17px; line-height: 1.5; }
+.q > p > b { color: var(--acc); margin-right: 4px; }
+.q .choices { margin-top: 12px; gap: 8px; }
+.q .choice { min-height: 48px; font-size: 16px; padding: 8px 12px; gap: 12px; }
+.q .choice > b { width: 27px; height: 27px; font-size: 13px; }
+.q .typed { min-height: 48px; margin-top: 12px; font-size: 17px; max-width: 320px; display: block; }
+.q .ex { margin-top: 14px; padding: 14px 16px; border: 0; background: #f2f4f9; border-radius: 12px; }
+.pane:not(:first-child) .q .ex { background: #eef1f7; }
+.q .ex .link { margin-top: 6px; }
+.tfng { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.tfng .choice { justify-content: center; text-align: center; font-weight: 500; font-size: 15px; padding: 8px 4px; }
+.tfng .choice > span { flex: none; }
+.intro { font-size: 15px; color: var(--ink-2); padding-bottom: 18px; }
+.intro ul, .plainlist { display: grid; gap: 6px; list-style: none; }
+.intro li b, .plainlist li > b { color: var(--ink); }
+.heads { list-style: none; display: grid; gap: 4px; margin: 8px 0 0; font-size: 16px; color: var(--ink); }
+.heads li { display: flex; gap: 10px; padding: 4px 0; }
+.heads li > b { width: 2.2em; flex: none; color: var(--acc); text-align: right; }
+.heads li.used { color: var(--ink-3); text-decoration: line-through; }
+.heads small { display: block; color: #7a4b00; font-size: 14px; }
+.pick { width: 100%; min-height: 50px; margin-top: 10px; padding: 8px 12px; border: 1.5px solid #b9c3d4; border-radius: 12px; background: #fff; }
+.pick.set { border-color: var(--acc); background: var(--acc-bg); }
+.pick.ok { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); opacity: 1; }
+.pick.bad { border-color: var(--bad-line); background: var(--bad-bg); color: var(--bad); opacity: 1; }
+.fold { border-top: 1px solid var(--line); }
+.fold > summary { min-height: 56px; }
+.fold > div { padding-bottom: 20px; }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.words { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.words td { padding: 7px 12px 7px 0; vertical-align: top; border-top: 1px solid var(--line); }
+.words td:first-child { font-weight: 600; }
+.words td:nth-child(2) { color: var(--ink-3); }
+
+/* ---- listening, speaking, writing ---- */
+.player { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--acc-bg); }
+.player > button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--acc-deep); font-size: 13px; font-weight: 600; }
+.player > button:hover { background: rgb(255 255 255 / .7); }
+.player .play { background: var(--acc); color: #fff; width: 52px; height: 52px; }
+.player .play:hover { background: var(--acc-deep); }
+.player .play .ic { fill: currentColor; }
+.player input[type=range] { flex: 1; min-width: 60px; height: 32px; accent-color: var(--acc); }
+.player .time { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.player .speed { width: auto; min-width: 52px; padding: 0 8px; border-radius: 10px; background: #fff; }
+.player.inline { border: 0; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+.player .fail { flex: 1; font-size: 15px; }
+.turn { padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.65; }
+.turn:first-of-type { border-top: 0; }
+.turn b { display: block; font-size: 14px; color: var(--acc-deep); }
+.turn .vi { margin: 8px 0 0; }
+.cue { border: 1.5px solid var(--acc); border-radius: var(--r); padding: 20px 22px; background: #fff; }
+.cue > b { font-size: 20px; line-height: 1.4; display: block; margin-bottom: 10px; }
+.cue ul { padding-left: 20px; }
+.cue .vi { margin: 14px 0 0; }
+.stage { margin: 18px 0 26px; padding: 20px 22px; border-radius: var(--r); background: #f2f4f9; text-align: center; }
+.stage .clock { font-size: 46px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stage .state { color: var(--ink-2); font-size: 15px; }
+.stage .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.stage .btn { background: #fff; border: 1.5px solid #cfd7e4; }
+.stage .btn:hover { border-color: var(--acc); }
+.stage .btn.rec { background: #b8241f; border-color: #b8241f; color: #fff; }
+.stage .btn.rec:hover { background: #951b17; border-color: #951b17; }
+.stage audio { width: 100%; margin-top: 14px; }
+.stage .msg { text-wrap: balance; font-size: 14px; color: var(--ink-3); margin-top: 10px; }
+.brief { font-size: 17px; white-space: pre-line; }
+.brief + .vi, .brief + .meta { margin-top: 14px; }
+.essay { display: block; width: 100%; height: 100%; min-height: 320px; border: 0; resize: none; font: 400 18px/1.7 var(--read); background: transparent; }
+.essay:focus { outline: none; }
+.pane.write { padding: 26px 34px; background: #fff !important; }
+.model p { margin-bottom: 1em; }
+.model { font: 400 17px/1.7 var(--read); }
+.model mark { background: var(--acc-bg); color: inherit; border-radius: 3px; padding: 0 2px; }
+.model sup { font: 700 11px var(--ui); color: var(--acc); }
+.numbered { padding-left: 22px; display: grid; gap: 6px; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; min-height: 44px; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--acc); flex: none; }
+
+/* ---- home ---- */
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+.area { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; }
+.area > a:first-child { display: flex; gap: 16px; align-items: flex-start; }
+.area .mark { width: 48px; height: 48px; border-radius: 14px; background: var(--acc); color: #fff; display: grid; place-items: center; flex: none; }
+.area .mark .ic { width: 25px; height: 25px; }
+.area h2 { margin: 0; font-size: 20px; }
+.area > a:first-child:hover h2 { color: var(--acc); }
+.area p { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+.area .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.area .links a { font-size: 15px; font-weight: 500; padding: 7px 12px; min-height: 38px; border-radius: 10px; background: var(--acc-bg); color: var(--acc-deep); }
+.area .links a:hover { background: var(--acc); color: #fff; }
+.resume { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 20px; border-radius: 16px; background: var(--acc); color: #fff; }
+.resume:hover { background: var(--acc-deep); }
+.resume span { flex: 1; min-width: 0; font-size: 15px; }
+.resume b { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- tablets and phones ---- */
+@media (max-width: 899px) {
+  :root { --bar: 54px; }
+  body:not(.focus) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .topbar > div { padding: 0 16px; }
+  .topnav { display: none; }
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--line); padding: 4px 4px env(safe-area-inset-bottom); }
+  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .tabbar .ic { width: 23px; height: 23px; }
+  .tabbar a[aria-current] { color: var(--acc); font-weight: 600; }
+  main { padding: 22px 16px 32px; }
+  h1 { font-size: 26px; }
+  h2 { margin: 26px 0 12px; }
+  .lead { font-size: 16px; }
+  .pane { padding: 20px 18px 36px; }
+  .pane h2 { font-size: 22px; }
+  .strip { padding: 8px 16px 0; }
+  .fbar { padding: 4px 16px 4px 6px; }
+  .panes, .panes.one { display: block; }
+  .panes:not(.one) .pane { position: absolute; inset: 0; visibility: hidden; border: 0; }
+  .panes[data-show=a] .pane-a, .panes[data-show=b] .pane-b { visibility: visible; }
+  .panes.one .pane { height: 100%; }
+  .dock { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+  .switch { display: inline-flex; flex: 1; background: #eef1f6; border-radius: 12px; padding: 4px; }
+  .switch button { flex: 1; text-align: center; min-height: 40px; border-radius: 9px; font-weight: 600; font-size: 15px; color: var(--ink-2); }
+  .switch button[aria-pressed=true] { background: #fff; color: var(--acc-deep); box-shadow: 0 1px 3px rgb(24 32 47 / .16); }
+  .dock.has-switch .fill { display: none; }
+  .wide { display: none !important; }
+  .passage { font-size: 18px; line-height: 1.72; }
+  .pane.write { padding: 18px; }
+}
+@media (min-width: 900px) { .narrow { display: none !important; } }
+
+@media (max-width: 599px) {
+  .grid, .grid.three, .quick, .areas { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stage { padding: 18px 14px; }
+  .stage .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage .acts .btn { padding: 0 8px; }
+  .stage .acts .rec { grid-column: 1 / -1; }
+  .quick a { padding: 14px 16px; }
+  .tile { padding: 15px 16px; }
+  .tile p { margin-bottom: 12px; }
+  .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .set { padding: 11px 12px; }
+  .opts > div { grid-template-columns: minmax(0, 1fr); }
+  .opts summary small { display: none; }
+  .area { padding: 16px; border-radius: 16px; }
+  .area .links { display: none; }
+  .area .meter { margin-top: 14px; }
+  .stem { font-size: 19px; }
+  .choices { margin-top: 20px; }
+  .dock .btn.main { flex: 1; }
+  .dock.has-switch .btn.main { flex: none; padding: 0 16px; }
+  .result .acts .btn { width: 100%; }
+  .player { gap: 8px; padding: 10px 12px; }
+  .rows > a, .rows > button { padding: 12px 14px; gap: 10px; }
+}
+
+/* phone answer panel for multiple-choice cloze */
+.picker { display: grid; gap: 8px; width: 100%; }
+.picker > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.picker .nav { width: 44px; height: 40px; border-radius: 10px; background: #eef1f6; display: grid; place-items: center; }
+.picker .choices { margin: 0; gap: 8px; }
+.picker .choice { min-height: 48px; font-size: 16px; padding: 6px 12px; gap: 10px; }
+.picker .choice > b { width: 26px; height: 26px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800">
-  <header class="bg-slate-950 text-white">
-    <div class="max-w-3xl mx-auto px-4 py-6">
-      <h1 class="text-xl sm:text-2xl font-extrabold">Luyện thi tiếng Anh C1–C2</h1>
-      <p class="text-sm text-slate-300 mt-1">Ôn thi học sinh giỏi, Olympic 30/4 và CPE. Bài trắc nghiệm và điền từ được chấm tự động; mọi bài đều có giải thích và bản dịch tiếng Việt.</p>
-    </div>
-  </header>
-  <main class="max-w-3xl mx-auto px-4 py-6 space-y-4">
-<a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md active:scale-[.99] transition">
-    <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-extrabold text-slate-900">Ngân hàng từ vựng &amp; word form</h2>
-    <span class="shrink-0 text-xs font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700">1000 câu</span></div>
-    <ul class="mt-2 text-sm text-slate-600 list-disc ml-5 space-y-0.5"><li>Từ dễ nhầm, collocation, cụm động từ, thành ngữ</li><li>Biến đổi từ (word formation), bẫy dùng từ</li><li>Giải thích: nghĩa, phiên âm, dịch câu, họ từ</li></ul>
-    <div class="mt-3 text-sm font-bold text-blue-700">Vào luyện tập →</div></a>
-<a href="cloze-doc-hieu-c1-c2.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md active:scale-[.99] transition">
-    <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-extrabold text-slate-900">Cloze test &amp; Đọc hiểu</h2>
-    <span class="shrink-0 text-xs font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700">60 bài cloze • 68 bài đọc</span></div>
-    <ul class="mt-2 text-sm text-slate-600 list-disc ml-5 space-y-0.5"><li>Cloze trắc nghiệm, điền từ, word form</li><li>Đọc hiểu True / False / Not Given</li><li>Đọc hiểu trắc nghiệm, nối tiêu đề đoạn</li></ul>
-    <div class="mt-3 text-sm font-bold text-blue-700">Vào luyện tập →</div></a>
-<a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md active:scale-[.99] transition">
-    <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-extrabold text-slate-900">Ngữ âm – Ngữ pháp – Giao tiếp</h2>
-    <span class="shrink-0 text-xs font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700">630 câu</span></div>
-    <ul class="mt-2 text-sm text-slate-600 list-disc ml-5 space-y-0.5"><li>Trọng âm, phát âm</li><li>Chia động từ nâng cao, viết lại câu với từ khóa</li><li>Giao tiếp tình huống, tìm lỗi sai, câu đồng nghĩa</li></ul>
-    <div class="mt-3 text-sm font-bold text-blue-700">Vào luyện tập →</div></a>
-<a href="nghe-noi-viet-c1-c2.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md active:scale-[.99] transition">
-    <div class="flex items-start justify-between gap-3"><h2 class="text-lg font-extrabold text-slate-900">Nghe – Nói – Viết</h2>
-    <span class="shrink-0 text-xs font-bold px-2 py-1 rounded-lg bg-blue-50 text-blue-700">12 bài nghe • 20 đề nói • 16 đề viết</span></div>
-    <ul class="mt-2 text-sm text-slate-600 list-disc ml-5 space-y-0.5"><li>Nghe giọng Anh, Mỹ, Úc, Ireland, Canada; chấm điểm, có lời thoại và bản dịch</li><li>Nói: đồng hồ chuẩn bị, tự ghi âm, bài nói mẫu có giọng đọc</li><li>Viết: đoạn văn, nghị luận, thư, báo cáo, bài báo; bài mẫu có chú thích</li></ul>
-    <div class="mt-3 text-sm font-bold text-blue-700">Vào luyện tập →</div></a>
-    <p class="text-xs text-slate-500 leading-relaxed pt-2">Tiến độ làm bài được lưu trong trình duyệt của máy đang dùng. Giọng đọc trong bài nghe và bài nói mẫu do máy tạo. Các bài đọc và bài nghe được phỏng theo bài viết trên Wikipedia và các nguồn mở khác (giấy phép CC BY-SA 4.0); nguồn của từng bài ghi ngay dưới bài, và phần phỏng theo được chia sẻ theo cùng giấy phép.</p>
-  </main>
+<body data-area="home">
+<header class="topbar"><div><a class="brand" href="index.html"><b>C1–C2</b> Luyện thi tiếng Anh</a><nav class="topnav" aria-label="Các mục"><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html">Từ vựng và word form</a><a href="cloze-doc-hieu-c1-c2.html">Cloze và đọc hiểu</a><a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html">Ngữ âm, ngữ pháp, giao tiếp</a><a href="nghe-noi-viet-c1-c2.html">Nghe, nói, viết</a></nav></div></header>
+<nav class="tabbar" aria-label="Các mục"><a href="index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 8.5 6 13 18M5.6 14h5.8"/><circle cx="17.5" cy="15" r="3"/><path d="M20.5 12v6"/></svg>Từ vựng</a><a href="cloze-doc-hieu-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-4.6-2-8-2v13c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V5c-3.400 0-6 .4-8 2zM12 7v13"/></svg>Đọc hiểu</a><a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M13 20h7"/></svg>Ngữ pháp</a><a href="nghe-noi-viet-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Nghe nói</a></nav>
+<main id="app"></main>
+<script>
+const DATA = {"title":"Chọn kỹ năng để luyện tập","lead":"Bài luyện cho kỳ thi học sinh giỏi, Olympic 30/4 và CPE. Câu hỏi được chấm ngay, có giải thích và bản dịch tiếng Việt.","note":"Kết quả làm bài được lưu trên máy này, không cần đăng nhập. Giọng đọc trong bài nghe và bài nói mẫu do máy tạo. Các bài đọc và bài nghe phỏng theo Wikipedia và các nguồn mở khác (giấy phép CC BY-SA 4.0). Nguồn của từng bài được ghi ở cuối bài, và phần phỏng theo được chia sẻ theo cùng giấy phép.","areas":[{"key":"vocab","file":"ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html","nav":"Từ vựng","title":"Từ vựng và word form","storageKey":"c1c2_1000_vocab_wordform_v2","desc":"Từ dễ nhầm, kết hợp từ, thành ngữ, biến đổi từ","unit":"câu","total":1000,"links":[{"hash":"phan-1","name":"Từ dễ nhầm"},{"hash":"phan-2","name":"Kết hợp từ"},{"hash":"phan-3","name":"Cụm động từ"},{"hash":"phan-4","name":"Thành ngữ"},{"hash":"phan-5","name":"Biến đổi từ loại"},{"hash":"phan-6","name":"Tiền tố và từ ghép"},{"hash":"phan-7","name":"Lỗi dùng từ và từ đồng nghĩa"}]},{"key":"reading","file":"cloze-doc-hieu-c1-c2.html","nav":"Đọc hiểu","title":"Cloze và đọc hiểu","storageKey":"c1c2_cloze_reading_v1","desc":"Điền từ vào bài và trả lời câu hỏi đọc hiểu","unit":"bài","total":128,"links":[{"hash":"mc-cloze","name":"Cloze trắc nghiệm"},{"hash":"open-cloze","name":"Cloze điền từ"},{"hash":"wf-cloze","name":"Cloze word form"},{"hash":"reading","name":"True, False, Not given"},{"hash":"reading-mc","name":"Đọc hiểu trắc nghiệm"},{"hash":"headings","name":"Nối tiêu đề với đoạn"}]},{"key":"grammar","file":"ngu-am-ngu-phap-giao-tiep-c1-c2.html","nav":"Ngữ pháp","title":"Ngữ âm, ngữ pháp, giao tiếp","storageKey":"c1c2_skills_phon_gram_comm_v1","desc":"Trọng âm, chia động từ, viết lại câu, tìm lỗi sai","unit":"câu","total":630,"links":[{"hash":"phan-1","name":"Trọng âm"},{"hash":"phan-2","name":"Phát âm"},{"hash":"phan-3","name":"Chia động từ"},{"hash":"phan-4","name":"Giao tiếp tình huống"},{"hash":"phan-5","name":"Viết lại câu"},{"hash":"phan-6","name":"Tìm lỗi sai"},{"hash":"phan-7","name":"Câu đồng nghĩa"}]},{"key":"skills","file":"nghe-noi-viet-c1-c2.html","nav":"Nghe nói","title":"Nghe, nói, viết","storageKey":"c1c2_listen_speak_write_v1","desc":"Bài nghe có chấm điểm, bài nói và bài viết mẫu","unit":"bài","total":48,"links":[{"hash":"listening","name":"Nghe"},{"hash":"speaking","name":"Nói"},{"hash":"writing","name":"Viết"}]}]};
+</script>
+<script>
+// Icon paths (24×24, drawn with strokes). Used by page.js at build time and by the pages in the browser.
+const ICONS = {
+  home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+  vocab: '<path d="M4 18 8.5 6 13 18M5.6 14h5.8"/><circle cx="17.5" cy="15" r="3"/><path d="M20.5 12v6"/>',
+  reading: '<path d="M12 7c-2-1.6-4.6-2-8-2v13c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V5c-3.400 0-6 .4-8 2zM12 7v13"/>',
+  grammar: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M13 20h7"/>',
+  skills: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  next: '<path d="M9 5l7 7-7 7"/>',
+  check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  cross: '<path d="M6 6l12 12M18 6L6 18"/>',
+  shuffle: '<path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.500 0 2.700-1.400 3.800-3.200M13.200 10.200C14.300 8.400 15.500 7 17 7h3M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/>',
+  redo: '<path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4h4"/>',
+  play: '<path d="M8 5.500v13l10.500-6.500z"/>',
+  pause: '<path d="M8 6v12M16 6v12" stroke-width="3.500"/>',
+  bulb: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.500-.8 1-.8 3H9.300c0-2-.2-2.500-.8-3z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  stop: '<rect x="7" y="7" width="10" height="10" rx="1.500"/>',
+};
+if (typeof module !== 'undefined') module.exports = ICONS;
+// Matching of typed answers. Runs in the pages and, for the explanations, at build time.
+/** Lower case, no punctuation, and short forms spelled out, so "weren't" = "were not". */
+function normalizeAnswer(str) {
+  return (str || '').trim().toLowerCase()
+    .replace(/[\u2018\u2019\u0060]/g, "'")
+    .replace(/\bcan't\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not')
+    .replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will')
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/[.,!?;:'"]/g, '').replace(/\bcan not\b/g, 'cannot')
+    .replace(/\s+/g, ' ').trim();
+}
+const matches = (accepted, typed) => accepted.some((a) => normalizeAnswer(a) === normalizeAnswer(typed));
+/** Accepted spellings without the ones a student would read as the same answer ("would've" next to "would have"). */
+const distinct = (accepted) => accepted.filter((a, i) => accepted.findIndex((b) => normalizeAnswer(b) === normalizeAnswer(a)) === i);
+if (typeof module !== 'undefined') module.exports = { normalizeAnswer, matches, distinct };
+// Helpers shared by every page: escaping, saved data, answer matching, click actions and the screen shells.
+// A page script defines route() and fills ACTIONS; buttons name an action with data-act / data-arg.
+const LETTERS = ['A', 'B', 'C', 'D'];
+const LAST_KEY = 'c1c2_last_v1';   // the last set or test opened, read by the home page
+const GOOD_RATIO = 0.8;
+const ACTIONS = {};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const icon = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+const paras = (s) => (s || '').split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('');
+const num = (n) => n.toLocaleString('vi-VN');
+
+const store = {
+  load(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+  },
+  save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode: progress is not kept */ }
+  },
+};
+
+/** Remembers where the student is, for "Làm tiếp" on the home page. */
+function rememberLast(title, sub) {
+  const href = location.pathname.split('/').pop() + location.hash;
+  store.save(LAST_KEY, { href, title, sub, area: document.body.dataset.area });
+}
+
+// ---- building blocks ----
+const button = (act, arg, label, cls = 'btn') => `<button type="button" class="${cls}" data-act="${act}" data-arg="${esc(arg)}">${label}</button>`;
+const meter = (value, max, text) => `<div class="meter"><i style="--v:${max ? (value / max) * 100 : 0}%"></i><span>${text}</span></div>`;
+const seg = (act, options, value) => `<div class="seg">${options.map(([v, label]) => `<button type="button" data-act="${act}" data-arg="${esc(v)}" aria-pressed="${String(v) === String(value)}">${label}</button>`).join('')}</div>`;
+const fold = (title, body, open) => `<details class="fold" ${open ? 'open' : ''}><summary>${title}</summary><div>${body}</div></details>`;
+const scoreClass = (right, total) => (right / total >= GOOD_RATIO ? 'good' : 'weak');
+const scoreBadge = (right, total) => `<span class="badge ${scoreClass(right, total)}">${right}/${total} đúng</span>`;
+
+/** Answer button. `state`: '' | 'picked' | 'ok' | 'bad'; a graded button shows ✓ or ✗ in place of its letter. */
+function choice(act, arg, letter, html, state, locked) {
+  const mark = state === 'ok' ? icon('check') : state === 'bad' ? icon('cross') : letter;
+  const badge = mark ? `<b>${mark}</b>` : '';
+  return `<button type="button" class="choice ${state}" data-act="${act}" data-arg="${esc(arg)}" ${locked ? 'disabled' : ''} aria-pressed="${state === 'picked'}">${badge}<span>${html}</span></button>`;
+}
+function choiceState(checked, isPicked, isRight) {
+  if (!checked) return isPicked ? 'picked' : '';
+  if (isRight) return 'ok';
+  return isPicked ? 'bad' : '';
+}
+
+/** The answer line of a typed question: the main answer, then any other accepted ones. */
+function typedKey(accepted) {
+  const [main, ...others] = distinct(accepted).map(esc);
+  return `<b>${main}</b>${others.length ? ` <i>hoặc ${others.join(', ')}</i>` : ''}`;
+}
+function vocabTable(list) {
+  if (!(list || []).length) return '';
+  const rows = list.map((v) => `<tr><td>${esc(v.word)}<br><span class="ipa muted" style="font-weight:400">${esc(v.ipa)}</span></td><td>${esc(v.pos)}</td><td>${esc(v.meaningVi)}</td></tr>`).join('');
+  return fold(`Từ vựng trong bài <small>${list.length} từ</small>`, `<table class="words">${rows}</table>`);
+}
+
+// ---- screens ----
+/** A normal page: list of parts, sets or tests. */
+function showList(html) {
+  document.body.classList.remove('focus');
+  $('app').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function focusBar(back, title, sub, end = '') {
+  return `<header class="fbar"><a class="back" href="${back}" aria-label="Quay lại danh sách">${icon('back')}</a>
+    <div class="ttl"><b>${title}</b><span>${sub}</span></div>${end}</header>`;
+}
+
+/** A full-height work screen. `under` is the row below the bar (progress strip or audio player). */
+function showWork({ bar, under = '', panes, dock }) {
+  document.body.classList.add('focus');
+  $('app').innerHTML = `<div class="work">${bar}<div class="under" id="under">${under}</div><div id="panes"></div><div id="dock"></div></div>`;
+  setPanes(panes);
+  setDock(dock);
+}
+/** One pane (string) or two ({a, b, show}). On phones two panes take turns; the dock holds the switch. */
+function setPanes(panes) {
+  const two = typeof panes !== 'string';
+  const el = $('panes');
+  el.className = two ? 'panes' : 'panes one';
+  el.dataset.show = two ? panes.show || 'a' : 'a';
+  el.innerHTML = two
+    ? `<section class="pane pane-a">${panes.a}</section><section class="pane pane-b ${panes.bClass || ''}">${panes.b}</section>`
+    : `<section class="pane pane-a">${panes}</section>`;
+}
+function setDock({ html, labels, mid }) {
+  const el = $('dock');
+  const show = $('panes').dataset.show;
+  const tabs = labels ? `<div class="switch">${labels.map((label, i) => `<button type="button" data-act="pane" data-arg="${'ab'[i]}" aria-pressed="${show === 'ab'[i]}">${label}</button>`).join('')}</div>` : '';
+  el.className = `dock ${labels ? 'has-switch' : ''} ${mid ? 'mid' : ''}`;
+  el.innerHTML = mid ? `<div>${html}</div>` : tabs + html;
+}
+ACTIONS.pane = (key) => {
+  $('panes').dataset.show = key;
+  document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arg === key)));
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (el && !el.disabled) ACTIONS[el.dataset.act]?.(el.dataset.arg, el);
+});
+const hashParts = () => decodeURIComponent(location.hash.slice(1)).split('/');
+function startRouting(route) {
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+<script>
+// Home page: the four areas with this device's progress, and a link back to the last set or test.
+// DATA.areas comes from build_site.js: { key, file, title, desc, unit, total, storageKey, links, icon }.
+/** How many questions / tests are finished, read from what each page saves. */
+function doneCount(area) {
+  const saved = store.load(area.storageKey, {});
+  if (area.key === 'reading') return Object.values(saved.tests || {}).filter((t) => t.checked).length;
+  if (area.key === 'skills') return Object.values(saved.tasks || {}).filter((t) => t.checked || t.done).length;
+  return Object.values(saved).filter((r) => r.submitted).length;
+}
+function areaCard(a) {
+  const done = Math.min(doneCount(a), a.total);
+  const links = a.links.map((l) => `<a href="${a.file}#${l.hash}">${l.name}</a>`).join('');
+  return `<section class="area" data-area="${a.key}"><a href="${a.file}"><span class="mark">${icon(a.key)}</span><div><h2>${a.title}</h2><p>${a.desc}</p></div></a>
+    <div class="links">${links}</div>${meter(done, a.total, `${num(done)}/${num(a.total)} ${a.unit}`)}</section>`;
+}
+function resumeCard() {
+  const last = store.load(LAST_KEY, null);
+  const known = last && DATA.areas.some((a) => last.href?.startsWith(a.file));
+  if (!known) return '';
+  return `<a class="resume" data-area="${esc(last.area)}" href="${esc(last.href)}"><span>Làm tiếp<b>${esc(last.title)}</b>${esc(last.sub)}</span>${icon('next')}</a>`;
+}
+const renderHome = () => showList(`<h1>${DATA.title}</h1><p class="lead">${DATA.lead}</p>${resumeCard()}
+  <div class="areas">${DATA.areas.map(areaCard).join('')}</div><p class="foot">${DATA.note}</p>`);
+renderHome();
+window.addEventListener('pageshow', (e) => { if (e.persisted) renderHome(); });
+</script>
 </body>
 </html>
