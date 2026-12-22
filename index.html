@@ -267,6 +267,9 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
   .rc-wrong li, .rc-parts li { padding: 2px 0; }
 }
 
+.slides { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.slides .btn { white-space: normal; }
+
 /* ---- passages ---- */
 .passage { font: 400 18.5px/1.75 var(--read); }
 .passage > p { margin-bottom: 1.1em; }
@@ -508,6 +511,7 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 <main id="app"></main>
 <script>
 const DATA = {"title":"Chọn kỹ năng để luyện tập","lead":"Bài luyện cho kỳ thi học sinh giỏi, Olympic 30/4 và CPE, cùng bài học theo chương trình Tiếng Anh 11. Câu hỏi được chấm ngay, có giải thích và bản dịch tiếng Việt.","note":"Kết quả làm bài được lưu trên máy này, không cần đăng nhập. Giọng đọc trong bài nghe và bài nói mẫu do máy tạo. Các bài đọc và bài nghe phỏng theo Wikipedia và các nguồn mở khác (giấy phép CC BY-SA 4.0). Nguồn của từng bài được ghi ở cuối bài, và phần phỏng theo được chia sẻ theo cùng giấy phép.","areas":[{"key":"vocab","file":"ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html","nav":"Từ vựng","title":"Từ vựng và word form","storageKey":"c1c2_1000_vocab_wordform_v2","desc":"Từ dễ nhầm, kết hợp từ, thành ngữ, biến đổi từ","unit":"câu","total":1000,"links":[{"hash":"phan-1","name":"Từ dễ nhầm"},{"hash":"phan-2","name":"Kết hợp từ"},{"hash":"phan-3","name":"Cụm động từ"},{"hash":"phan-4","name":"Thành ngữ"},{"hash":"phan-5","name":"Biến đổi từ loại"},{"hash":"phan-6","name":"Tiền tố và từ ghép"},{"hash":"phan-7","name":"Lỗi dùng từ và từ đồng nghĩa"}]},{"key":"lesson","file":"cau-tao-tu-goc-tu-c1-c2.html","nav":"Cấu tạo từ","tab":"Gốc từ","title":"Cấu tạo từ và gốc từ","storageKey":"c1c2_word_formation_lesson_v1","desc":"Chín bài học về tiền tố, hậu tố, gốc từ Latin và Hy Lạp, có bài tập","unit":"câu","total":269,"links":[{"hash":"nen-tang","name":"Bài 1"},{"hash":"hau-to-danh-tu","name":"Bài 2"},{"hash":"hau-to-tinh-tu-trang-tu","name":"Bài 3"},{"hash":"hau-to-dong-tu","name":"Bài 4"},{"hash":"tien-to","name":"Bài 5"},{"hash":"bien-doi-nhieu-buoc","name":"Bài 6"},{"hash":"goc-tu-latin","name":"Bài 7"},{"hash":"goc-tu-hy-lap","name":"Bài 8"},{"hash":"kiem-tra-tong-hop","name":"Bài 9"}]},{"key":"g11","file":"tieng-anh-11-tu-vung-ngu-phap.html","nav":"Lớp 11","title":"Từ vựng và ngữ pháp lớp 11","storageKey":"c1c2_g11_vocab_grammar_v1","desc":"Mười unit: bài học và bài tập từ cơ bản đến nâng cao","unit":"câu","total":640,"links":[{"hash":"unit-1","name":"Unit 1"},{"hash":"unit-2","name":"Unit 2"},{"hash":"unit-3","name":"Unit 3"},{"hash":"unit-4","name":"Unit 4"},{"hash":"unit-5","name":"Unit 5"},{"hash":"unit-6","name":"Unit 6"},{"hash":"unit-7","name":"Unit 7"},{"hash":"unit-8","name":"Unit 8"},{"hash":"unit-9","name":"Unit 9"},{"hash":"unit-10","name":"Unit 10"}]},{"key":"reading","file":"cloze-doc-hieu-c1-c2.html","nav":"Đọc hiểu","tab":"Đọc","title":"Cloze và đọc hiểu","storageKey":"c1c2_cloze_reading_v1","desc":"Điền từ vào bài và trả lời câu hỏi đọc hiểu","unit":"bài","total":128,"links":[{"hash":"mc-cloze","name":"Cloze trắc nghiệm"},{"hash":"open-cloze","name":"Cloze điền từ"},{"hash":"wf-cloze","name":"Cloze word form"},{"hash":"reading","name":"True, False, Not given"},{"hash":"reading-mc","name":"Đọc hiểu trắc nghiệm"},{"hash":"headings","name":"Nối tiêu đề với đoạn"}]},{"key":"grammar","file":"ngu-am-ngu-phap-giao-tiep-c1-c2.html","nav":"Ngữ pháp","title":"Ngữ âm, ngữ pháp, giao tiếp","storageKey":"c1c2_skills_phon_gram_comm_v1","desc":"Trọng âm, chia động từ, viết lại câu, tìm lỗi sai","unit":"câu","total":630,"links":[{"hash":"phan-1","name":"Trọng âm"},{"hash":"phan-2","name":"Phát âm"},{"hash":"phan-3","name":"Chia động từ"},{"hash":"phan-4","name":"Giao tiếp tình huống"},{"hash":"phan-5","name":"Viết lại câu"},{"hash":"phan-6","name":"Tìm lỗi sai"},{"hash":"phan-7","name":"Câu đồng nghĩa"}]},{"key":"skills","file":"nghe-noi-viet-c1-c2.html","nav":"Nghe nói","title":"Nghe, nói, viết","storageKey":"c1c2_listen_speak_write_v1","desc":"Bài nghe có chấm điểm, bài nói và bài viết mẫu","unit":"bài","total":48,"links":[{"hash":"listening","name":"Nghe"},{"hash":"speaking","name":"Nói"},{"hash":"writing","name":"Viết"}]}]};
+const SLIDES = {};
 </script>
 <script>
 // Icon paths (24×24, drawn with strokes). Used by page.js at build time and by the pages in the browser.
@@ -657,6 +661,13 @@ function startRouting(route) {
   window.addEventListener('hashchange', route);
   route();
 }
+
+/** Buttons to the slide decks of one lesson, part or task type (SLIDES comes from lib/slides.js). */
+function slideLinks(place) {
+  const decks = SLIDES[place] || [];
+  const label = (d) => (decks.length > 1 ? `Slide: ${esc(d.name)}` : 'Xem slide bài giảng');
+  return decks.length ? `<p class="slides">${decks.map((d) => `<a class="btn" href="${d.href}">${label(d)}</a>`).join('')}</p>` : '';
+}
 // The summary card a student photographs and sends to the teacher: name, part, score, first-try score, time, mistakes.
 // Used by session.js (question sets), practice.js (cloze, reading), wsl.js (listening) and lesson.js (a whole lesson).
 // Saved attempts: { [key]: { first: {right, total}, tries, at } }; the name is typed once and kept on this device.
@@ -737,7 +748,7 @@ function resumeCard() {
   if (!known) return '';
   return `<a class="resume" data-area="${esc(last.area)}" href="${esc(last.href)}"><span>Làm tiếp<b>${esc(last.title)}</b>${esc(last.sub)}</span>${icon('next')}</a>`;
 }
-const renderHome = () => showList(`<h1>${DATA.title}</h1><p class="lead">${DATA.lead}</p>${resumeCard()}
+const renderHome = () => showList(`<h1>${DATA.title}</h1><p class="lead">${DATA.lead}</p>${resumeCard()}<p class="slides"><a class="btn" href="slides/index.html">Slide bài giảng</a></p>
   <div class="areas">${DATA.areas.map(areaCard).join('')}</div><p class="foot">${DATA.note}</p>`);
 renderHome();
 window.addEventListener('pageshow', (e) => { if (e.persisted) renderHome(); });
