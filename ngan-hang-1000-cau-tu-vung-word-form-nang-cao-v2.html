@@ -226,6 +226,47 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .result p { color: var(--ink-2); margin-top: 6px; text-wrap: balance; }
 .result .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 24px 0 32px; }
 
+/* ---- summary card (report.js): must fit one phone photo ---- */
+.rcard { text-align: left; background: var(--card); border: 2px solid var(--acc); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+.rcard p { margin: 0; text-wrap: wrap; }
+.rc-kind { font-size: 14px; font-weight: 600; color: var(--acc-deep) !important; }
+.rcard h2, .pane .rcard h2 { margin: 2px 0 0; font-size: 19px; line-height: 1.3; }
+.rc-sub { font-size: 15px; color: var(--ink-2); }
+.rc-name { width: 100%; min-height: 44px; margin-top: 10px; padding: 6px 12px; border: 1.5px solid #b9c3d4; border-radius: 10px; background: #fff; font-size: 17px; font-weight: 600; }
+.rc-ask { display: none; font-size: 14px; color: var(--note) !important; }
+.rc-name:placeholder-shown { border-color: var(--note); }
+.rc-name:placeholder-shown + .rc-ask { display: block; margin-top: 4px; }
+.rc-score { font-size: 40px; font-weight: 700; line-height: 1.15; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.rc-score small { font-size: 19px; font-weight: 600; color: var(--ink-3); }
+.rcard .rc-facts { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.rc-marks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.rc-marks i { font-style: normal; font-size: 14px; font-weight: 600; min-width: 28px; line-height: 26px; padding: 0 4px; text-align: center; border-radius: 7px; background: var(--ok-bg); color: var(--ok); }
+.rc-marks .bad { background: var(--bad-bg); color: var(--bad); text-decoration: line-through; }
+.rc-wrong, .rc-parts { list-style: none; margin-top: 10px; font-size: 15px; }
+.rc-wrong li { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); line-height: 1.35; }
+.rc-wrong span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rc-wrong s { color: var(--bad); text-decoration: none; }
+.rc-wrong span:last-child { color: var(--ok); font-weight: 600; }
+.rc-wrong .rc-cols, .rc-wrong .rc-cols span { border: 0; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.rc-wrong.tight span { -webkit-line-clamp: 1; }
+.rc-parts li { display: grid; grid-template-columns: 14px minmax(0, 1fr) 54px 58px; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); line-height: 1.35; }
+.rc-parts b { color: var(--ink-3); }
+.rc-parts span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-parts i, .rc-parts em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-parts em { font-weight: 700; }
+.rc-parts em.part { font-weight: 400; color: var(--note); }
+.rc-parts .rc-cols { border: 0; font-size: 13px; color: var(--ink-3); }
+.rc-parts .rc-cols em { font-weight: 400; }
+@media (max-height: 760px) {
+  .rcard { padding: 10px 14px; }
+  .rc-kind { display: none; }
+  .rcard h2, .pane .rcard h2 { font-size: 17px; }
+  .rc-name { margin-top: 6px; }
+  .rc-score { font-size: 30px; margin-top: 6px; }
+  .rc-marks, .rc-wrong, .rc-parts { margin-top: 6px; }
+  .rc-wrong li, .rc-parts li { padding: 2px 0; }
+}
+
 /* ---- passages ---- */
 .passage { font: 400 18.5px/1.75 var(--read); }
 .passage > p { margin-bottom: 1.1em; }
@@ -616,6 +657,63 @@ function startRouting(route) {
   window.addEventListener('hashchange', route);
   route();
 }
+// The summary card a student photographs and sends to the teacher: name, part, score, first-try score, time, mistakes.
+// Used by session.js (question sets), practice.js (cloze, reading), wsl.js (listening) and lesson.js (a whole lesson).
+// Saved attempts: { [key]: { first: {right, total}, tries, at } }; the name is typed once and kept on this device.
+const ATTEMPTS_KEY = 'c1c2_attempts_v1';
+const STUDENT_KEY = 'c1c2_student_v1';
+const TIGHT_FROM = 5;        // from this many mistakes, each one is cut to a single line
+const MAX_MISTAKES = 8;      // more than this would not fit in one phone photo
+const attempts = store.load(ATTEMPTS_KEY, {});
+
+/** Records one finished attempt. The first score is never overwritten, so redoing cannot hide it. */
+function logAttempt(key, right, total) {
+  const old = attempts[key];
+  attempts[key] = { first: old?.first || { right, total }, tries: (old?.tries || 0) + 1, at: Date.now() };
+  store.save(ATTEMPTS_KEY, attempts);
+}
+const timeText = (at) => new Date(at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+function cardHead(title, sub) {
+  return `<p class="rc-kind">Tổng kết bài làm</p><h2>${title}</h2><p class="rc-sub">${sub}</p>
+    <input class="rc-name" id="student" value="${esc(store.load(STUDENT_KEY, ''))}" placeholder="Nhập họ tên và lớp" aria-label="Họ tên và lớp" autocomplete="name">
+    <p class="rc-ask">Nhập họ tên và lớp trước khi chụp màn hình.</p>`;
+}
+function attemptLine(log, peeked) {
+  const parts = log ? [`Lần đầu: ${log.first.right}/${log.first.total}`, `Số lần làm: ${log.tries}`] : [];
+  if (peeked) parts.push(`Xem đáp án trước: ${peeked} câu`);
+  return `<p class="rc-facts">${parts.join(' · ')}${parts.length ? '<br>' : ''}${log ? `Hoàn thành lúc ${timeText(log.at)}` : `Xem lúc ${timeText(Date.now())}`}</p>`;
+}
+function mistakeList(items) {
+  const wrong = items.filter((x) => !x.ok);
+  if (!wrong.length) return '';
+  const rows = wrong.slice(0, MAX_MISTAKES).map((x) => `<li><b>${x.n}</b><span lang="en"><s>${x.said || 'bỏ trống'}</s></span><span lang="en">${x.answer}</span></li>`).join('');
+  const rest = wrong.length - MAX_MISTAKES;
+  return `<ul class="rc-wrong ${wrong.length >= TIGHT_FROM ? 'tight' : ''}"><li class="rc-cols"><b>Câu</b><span>Đã trả lời</span><span>Đáp án</span></li>${rows}</ul>${rest > 0 ? `<p class="rc-facts">và ${rest} câu sai khác</p>` : ''}`;
+}
+
+/** One set or test. items: [{ n, ok, said, answer }], `said` and `answer` already as HTML. */
+function reportCard({ title, sub, items, key, peeked = 0 }) {
+  const right = items.filter((x) => x.ok).length;
+  const marks = items.map((x) => `<i class="${x.ok ? 'ok' : 'bad'}">${x.n}</i>`).join('');
+  return `<section class="rcard">${cardHead(title, sub)}<div class="rc-score">${right}<small>/${items.length} câu đúng</small></div>
+    ${attemptLine(attempts[key], peeked)}<div class="rc-marks">${marks}</div>${mistakeList(items)}</section>`;
+}
+/** A whole lesson, one line per part. parts: [{ name, done, right, total, key }]. */
+function lessonReport({ title, sub, parts }) {
+  const sum = (field) => parts.reduce((n, p) => n + p[field], 0);
+  const last = Math.max(0, ...parts.map((p) => attempts[p.key]?.at || 0));
+  const rows = parts.map((p, i) => {
+    const first = attempts[p.key]?.first;
+    const now = !p.done ? '–' : p.done < p.total ? `${p.done}/${p.total} câu` : `${p.right}/${p.total}`;
+    return `<li><b>${i + 1}</b><span>${p.name}</span><i>${first ? `${first.right}/${first.total}` : '–'}</i><em class="${p.done && p.done < p.total ? 'part' : ''}">${now}</em></li>`;
+  }).join('');
+  return `<section class="rcard">${cardHead(title, sub)}<div class="rc-score">${sum('right')}<small>/${sum('total')} câu đúng</small></div>
+    <p class="rc-facts">Đã làm ${sum('done')}/${sum('total')} câu${last ? ` · Gần nhất: ${timeText(last)}` : ''}</p>
+    <ul class="rc-parts"><li class="rc-cols"><b></b><span>Phần</span><i>Lần đầu</i><em>Hiện tại</em></li>${rows}</ul></section>`;
+}
+
+document.addEventListener('input', (e) => { if (e.target.id === 'student') store.save(STUDENT_KEY, e.target.value); });
 </script>
 <script>
 // The question engine shared by the question-bank pages (quiz.js) and the lesson page (lesson.js):
@@ -638,10 +736,13 @@ const count = (ids, test) => ids.filter(test).length;
 const allIds = DATA.questions.map((q) => q.id);
 
 // ---- a practice session: a list of question ids, one on screen at a time ----
-/** options: { ids, title, sub, back, next?, mode? 'instant' | 'exam', fresh?, nextLabel?, backLabel? }.
+/** The key of a set in the attempt log (report.js). */
+const setKey = (ids) => `${document.body.dataset.area}:${ids.join(',')}`;
+/** options: { ids, title, sub, back, next?, mode? 'instant' | 'exam', fresh?, nextLabel?, backLabel?, untracked? }.
+    `full` stays the whole set while only the missed questions are redone; `untracked` sets (random, missed) are not logged.
     `fresh` questions are shown blank although an old answer is saved (used when redoing). */
 function startSession(options) {
-  session = { fresh: new Set(), next: '', mode: 'instant', nextLabel: 'Bộ tiếp theo', backLabel: 'Về danh sách', ...options, idx: 0, drafts: {}, result: false, review: false };
+  session = { fresh: new Set(), next: '', mode: 'instant', nextLabel: 'Bộ tiếp theo', backLabel: 'Về danh sách', full: options.ids, fullSub: options.sub, ...options, graded: false, idx: 0, drafts: {}, result: false, review: false };
   const first = session.ids.findIndex((id) => !stateOf(id).submitted);
   session.result = first < 0;
   session.idx = Math.max(first, 0);
@@ -666,6 +767,7 @@ function grade(id, revealed = false) {
   const { choice: picked, text } = stateOf(id);
   const right = q.type === 'text' ? matches(q.accepted, text) : picked === q.correct;
   saved[id] = { submitted: true, choice: picked, text, isCorrect: right && !revealed, ...(revealed && { revealed }) };
+  session.graded = true;
   session.fresh.delete(id);
   delete session.drafts[id];
   store.save(DATA.storageKey, saved);
@@ -738,19 +840,36 @@ function resultRow(id, i) {
   const badge = !st.submitted ? '<span class="badge">Chưa làm</span>' : st.isCorrect ? '<span class="badge good">Đúng</span>' : '<span class="badge bad">Sai</span>';
   return `<button type="button" data-act="goto" data-arg="${i}"><span class="no">${i + 1}</span><span class="what"><b lang="en">${answer}</b></span>${badge}</button>`;
 }
+/** One line of the summary card: what the student answered and the right answer. */
+function reportItem(id, i) {
+  const q = byId.get(id);
+  const st = saved[id];
+  const typed = q.type === 'text';
+  const picked = typed ? esc(st.text) : q.options[st.choice];
+  return { n: i + 1, ok: st.isCorrect, said: st.revealed ? 'xem đáp án' : picked, answer: typed ? esc(q.accepted[0]) : q.options[q.correct] };
+}
+function summaryCard() {
+  const { full, untracked, title, fullSub } = session;
+  const items = full.map(reportItem);
+  const key = setKey(full);
+  if (session.graded && !untracked) logAttempt(key, items.filter((x) => x.ok).length, full.length);
+  session.graded = false;
+  return reportCard({ title, sub: fullSub, items, key, peeked: full.filter((id) => saved[id].revealed).length });
+}
 function renderResult() {
   const { ids } = session;
   const states = ids.map(stateOf);
   const right = states.filter((st) => st.submitted && st.isCorrect).length;
-  const wrong = states.filter((st) => st.submitted && !st.isCorrect).length;
   const left = pending().length;
+  const wrong = session.full.filter(isWrong).length;
   const buttons = [
     left ? button('goto', ids.indexOf(pending()[0]), `Làm ${left} câu còn lại`, 'btn main') : '',
     wrong && !left ? button('redoWrong', '', `Làm lại ${wrong} câu sai`, 'btn main') : '',
     session.next ? `<a class="btn ${wrong || left ? '' : 'main'}" href="${session.next}">${session.nextLabel}</a>` : '',
     button('redoAll', '', 'Làm lại cả bộ', 'btn'),
   ].join('');
-  setPanes(`<div><div class="result"><div class="big">${right}<small>/${ids.length}</small></div><p>${left ? `Còn ${left} câu chưa làm.` : praise(right, ids.length)}</p><div class="acts">${buttons}</div></div>
+  const top = left || !session.full.every(isDone) ? `<div class="big">${right}<small>/${ids.length}</small></div><p>Còn ${left} câu chưa làm.</p>` : `${summaryCard()}<p>${praise(session.full.filter(isRight).length, session.full.length)}</p>`;
+  setPanes(`<div><div class="result">${top}<div class="acts">${buttons}</div></div>
     <div class="rows">${ids.map(resultRow).join('')}</div></div>`);
   setDock({ mid: true, html: `<span class="fill"></span><a class="btn" href="${session.back}">${session.backLabel}</a>` });
 }
@@ -800,8 +919,8 @@ Object.assign(ACTIONS, {
     session.result = true;
     renderSession();
   },
-  redoWrong: () => redo(session.ids.filter(isWrong), 'Làm lại câu sai'),
-  redoAll: () => redo(session.ids, session.sub),
+  redoWrong: () => redo(session.full.filter(isWrong), 'Làm lại câu sai'),
+  redoAll: () => redo(session.full, session.fullSub),
   reset() {
     if (!confirm('Xóa toàn bộ kết quả đã làm trong mục này? Kết quả đã xóa không khôi phục được.')) return;
     Object.keys(saved).forEach((id) => delete saved[id]);
@@ -914,11 +1033,11 @@ function openSet(part, n) {
 function openWrong() {
   const ids = allIds.filter(isWrong).slice(0, prefs.size);
   if (!ids.length) { location.replace('#'); return; }
-  startSession({ mode: prefs.mode, ids, fresh: new Set(ids), title: 'Ôn câu sai', sub: DATA.title, back: '#' });
+  startSession({ mode: prefs.mode, ids, untracked: true, fresh: new Set(ids), title: 'Ôn câu sai', sub: DATA.title, back: '#' });
 }
 function openRandom() {
   const ids = randomIds(QUICK_SIZE);
-  startSession({ mode: prefs.mode, ids, fresh: new Set(ids), title: 'Luyện nhanh', sub: DATA.title, back: '#' });
+  startSession({ mode: prefs.mode, ids, untracked: true, fresh: new Set(ids), title: 'Luyện nhanh', sub: DATA.title, back: '#' });
 }
 let shownPart = 0;
 function route() {
