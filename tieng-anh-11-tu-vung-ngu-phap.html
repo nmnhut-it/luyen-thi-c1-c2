@@ -995,7 +995,7 @@ function neighbours(l) {
 function renderLesson(l) {
   rememberLast(l.name, DATA.title);
   showList(`<a class="crumb" href="#">${icon('back')} ${DATA.title}</a>
-    <div class="lesson">${l.title.startsWith(l.short) ? '' : `<p class="task">${l.short}/${DATA.lessons.length}</p>`}<h1>${l.title}</h1><p class="lead">${l.goal}</p>
+    <div class="lesson">${l.title.startsWith(l.short) ? '' : `<p class="task">${l.short}/${DATA.lessons.length}</p>`}<h1>${l.title}</h1><p class="lead">${l.goal}</p>${l.slides ? `<p><a class="btn" href="${l.slides}">Xem slide bài giảng</a></p>` : ''}
     ${toc(l)}<article>${l.theory.html}</article>
     <h2 id="luyen-tap">Luyện tập</h2>${setList(l)}
     <p class="tojump"><a class="btn" href="#${l.id}/${SUMMARY}">Tổng kết cả ${l.short}</a></p>
