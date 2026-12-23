@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <base href="../">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Slide bài giảng</title>
 <meta name="description" content="Phím → sang bước tiếp theo, phím ← quay lại, phím P mở ghi chú cho người trình bày.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318202f'/%3E%3Ctext x='16' y='21.5' font-family='sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EC1%3C/text%3E%3C/svg%3E">
@@ -26,6 +26,8 @@
 [data-area=grammar] { --acc: #6438c9; --acc-deep: #4b2899; --acc-bg: #f0ebfd; }
 [data-area=lesson]  { --acc: #9c2d74; --acc-deep: #761f57; --acc-bg: #faeaf3; }
 [data-area=g11]     { --acc: #0f766e; --acc-deep: #0b544f; --acc-bg: #e2f4f1; }
+[data-area=ielts]   { --acc: #3a4590; --acc-deep: #283066; --acc-bg: #e9ebf7; }
+[data-area=daily]   { --acc: #1c4fb8; --acc-deep: #1b3a86; --acc-bg: #e9effc; }
 [data-area=skills]  { --acc: #b54708; --acc-deep: #8a3506; --acc-bg: #fdf0e6; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,21 +52,18 @@ button:disabled { cursor: default; }
 .brand b { background: var(--ink); color: #fff; font-size: 13px; padding: 5px 8px; border-radius: 8px; }
 .topnav { display: flex; gap: 4px; margin-left: auto; height: 100%; }
 .topnav a { display: flex; align-items: center; padding: 0 14px; font-weight: 500; font-size: 15px; color: var(--ink-2); }
-.topnav a:hover { color: var(--ink); }
 .topnav a[aria-current] { color: var(--acc); font-weight: 600; background: linear-gradient(var(--acc) 0 0) bottom / 100% 3px no-repeat; }
 .tabbar { display: none; }
 
 /* ---- list screens ---- */
 main { max-width: 1120px; margin: auto; padding: 36px 20px 72px; }
 .crumb { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; font-size: 15px; min-height: 40px; margin-bottom: 4px; }
-.crumb:hover { color: var(--acc); }
 h1 { font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
 h2 { font-size: 19px; line-height: 1.35; font-weight: 700; margin: 34px 0 14px; }
 .lead { color: var(--ink-2); max-width: 62ch; margin-top: 8px; font-size: 17px; text-wrap: pretty; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; transition: border-color .15s, box-shadow .15s; }
-a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .07); }
 .tile h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .tile h3 small { font-weight: 400; font-size: 14px; color: var(--ink-3); margin-left: 6px; }
 .tile p { color: var(--ink-2); font-size: 15px; margin: 4px 0 16px; }
@@ -77,10 +76,8 @@ a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .
 .quick a > .ic { width: 26px; height: 26px; color: var(--acc); }
 .quick b { display: block; font-weight: 600; font-size: 17px; }
 .quick span { color: var(--ink-2); font-size: 15px; }
-.quick a:hover { border-color: var(--acc); }
 .quick a.solid { background: var(--acc); border-color: var(--acc); color: #fff; }
 .quick a.solid .ic, .quick a.solid span { color: #fff; }
-.quick a.solid:hover { background: var(--acc-deep); }
 .quick a.off { pointer-events: none; }
 .quick a.off b, .quick a.off .ic { color: var(--ink-3); }
 
@@ -88,7 +85,6 @@ a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .
 .set { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
 .set b { display: block; font-weight: 600; }
 .set span { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.set:hover { border-color: var(--acc); }
 .set.next { border-color: var(--acc); background: var(--acc-bg); }
 .set.next span { color: var(--acc-deep); }
 .set.good { background: var(--ok-bg); border-color: var(--ok-line); }
@@ -99,7 +95,6 @@ a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .
 .rows { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .rows > a, .rows > button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; min-height: 60px; border-top: 1px solid var(--line); }
 .rows > :first-child { border-top: 0; }
-.rows > a:hover, .rows > button:hover { background: var(--acc-bg); }
 .rows.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
 .rows.two > a { border: 0; background: var(--card); }
 .rows.two > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -132,19 +127,15 @@ details[open] > summary::after { transform: rotate(225deg) translate(-3px, -3px)
 summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; background: #eef1f6; color: var(--ink); white-space: nowrap; }
-.btn:hover { background: #e2e7f0; }
 .btn.main { background: var(--acc); color: #fff; }
-.btn.main:hover { background: var(--acc-deep); }
 .btn.plain { background: none; color: var(--ink-2); padding: 0 12px; }
-.btn.plain:hover { color: var(--ink); background: #eef1f6; }
 .btn.line { background: var(--card); border: 1px solid #cfd7e4; }
-.btn.line:hover { background: var(--card); border-color: var(--acc); color: var(--acc-deep); }
 .btn.line .ic { color: var(--acc); }
 .pane .btn.narrow { margin: 8px 0 24px; }
 .btn.small { min-height: 40px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
 .link { color: var(--acc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
 .foot { margin-top: 40px; color: var(--ink-3); font-size: 14px; max-width: 75ch; }
-.foot button { text-decoration: underline; text-underline-offset: 3px; }
+.foot button, .foot a { text-decoration: underline; text-underline-offset: 3px; }
 .empty { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 32px 24px; margin-top: 24px; }
 .empty .btn { margin-top: 16px; }
 
@@ -152,10 +143,9 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .focus { overflow: hidden; }
 .focus .topbar, .focus .tabbar { display: none; }
 .focus main { max-width: none; padding: 0; }
-.work { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--card); }
+.work { height: 100vh; height: var(--work, 100dvh); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--card); }
 .fbar { display: flex; align-items: center; gap: 12px; min-height: var(--bar); padding: 6px 20px 6px 10px; border-bottom: 1px solid var(--line); }
 .fbar .back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink-2); flex: none; }
-.fbar .back:hover { background: #eef1f6; }
 .fbar .ttl { flex: 1; min-width: 0; line-height: 1.3; }
 .fbar .ttl b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fbar .ttl span { font-size: 14px; color: var(--ink-3); }
@@ -198,7 +188,6 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .choice { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 16px; border: 1.5px solid #d3dae6; border-radius: 12px; background: #fff; font-size: 17px; line-height: 1.45; }
 .choice > b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #eef1f6; color: var(--ink-2); font-size: 14px; font-weight: 600; display: grid; place-items: center; }
 .choice > span { flex: 1; }
-.choice:hover:enabled { border-color: var(--acc); }
 .choice.picked { border-color: var(--acc); background: var(--acc-bg); }
 .choice.picked > b { background: var(--acc); color: #fff; }
 .choice.ok { border-color: var(--ok-line); background: var(--ok-bg); }
@@ -347,9 +336,7 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 /* ---- listening, speaking, writing ---- */
 .player { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--acc-bg); }
 .player > button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--acc-deep); font-size: 13px; font-weight: 600; }
-.player > button:hover { background: rgb(255 255 255 / .7); }
 .player .play { background: var(--acc); color: #fff; width: 52px; height: 52px; }
-.player .play:hover { background: var(--acc-deep); }
 .player .play .ic { fill: currentColor; }
 .player input[type=range] { flex: 1; min-width: 60px; height: 32px; accent-color: var(--acc); }
 .player .time { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -369,9 +356,7 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .stage .state { color: var(--ink-2); font-size: 15px; }
 .stage .acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
 .stage .btn { background: #fff; border: 1.5px solid #cfd7e4; }
-.stage .btn:hover { border-color: var(--acc); }
 .stage .btn.rec { background: #b8241f; border-color: #b8241f; color: #fff; }
-.stage .btn.rec:hover { background: #951b17; border-color: #951b17; }
 .stage audio { width: 100%; margin-top: 14px; }
 .stage .msg { text-wrap: balance; font-size: 14px; color: var(--ink-3); margin-top: 10px; }
 .brief { font-size: 17px; white-space: pre-line; }
@@ -387,6 +372,100 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; min-height: 44px; }
 .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--acc); flex: none; }
 
+/* ---- dictation, retelling, reading aloud, review ---- */
+.pane h2.sub { font-size: 18px; margin: 28px 0 10px; }
+.rcard + h2.sub { margin-top: 6px; }
+.rows + h2 { margin-top: 34px; }
+.group { color: var(--ink-2); font-size: 15px; margin: -8px 0 12px; }
+.hear { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.hear .btn { background: #fff; border: 1.5px solid #cfd7e4; }
+.hear .btn.main { background: var(--acc); border-color: var(--acc); }
+.btn.rec, .hear .btn.rec { background: #b8241f; border-color: #b8241f; color: #fff; }
+textarea.typed { display: block; margin-top: 0; line-height: 1.5; resize: vertical; }
+textarea.typed.tall { font: 400 18px/1.6 var(--read); min-height: 190px; field-sizing: content; }
+textarea.typed + p, textarea.typed + .link { margin-top: 10px; }
+.dictated s { color: var(--bad); text-decoration-thickness: 1.5px; }
+.dictated b { color: var(--ok); }
+.stem.dictated { margin-bottom: 14px; }
+.mini { display: inline-grid; place-items: center; width: 36px; height: 36px; margin: -5px 0; border-radius: 50%; color: var(--acc-deep); }
+.focuswords { margin-top: 14px; font-size: 16px; }
+u.weak { text-decoration: underline wavy #dc5a54; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.verdict.warn { color: var(--note); }
+.ideas { list-style: none; display: grid; gap: 12px; margin-bottom: 14px; }
+.ideas li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; line-height: 1.45; }
+.ideas .ic, .rc-ideas .ic { color: var(--ink-3); }
+.ideas .ok .ic, .rc-ideas .ok .ic { color: var(--ok); }
+.ideas .muted { display: block; font-size: 15px; }
+.marked { font: 400 18px/1.8 var(--read); white-space: pre-line; margin: 14px 0 18px; }
+mark.fix { background: #ffe9a3; color: inherit; border-radius: 3px; padding: 1px 2px; }
+mark.fix sup { font: 700 11px var(--ui); color: #7a4b00; margin-left: 2px; }
+.marklist { list-style: none; counter-reset: row; }
+.marklist li { counter-increment: row; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 0 8px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+.marklist li::before { content: counter(row); font-size: 14px; font-weight: 700; line-height: 1.8; color: #7a4b00; }
+.fixes s { color: var(--bad); text-decoration-thickness: 1.5px; }
+.fixes b { color: var(--ok); }
+.fixes .ic { width: 17px; height: 17px; vertical-align: -3px; color: var(--ink-3); }
+.fixes .why { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+.plainlist + .rcard, .rc-gap { margin-top: 26px; }
+.folds { margin-top: 30px; }
+.stage .btn.main { background: var(--acc); border-color: var(--acc); }
+.ai { background: var(--card); border: 1.5px solid var(--acc); border-radius: 14px; padding: 16px 18px; margin: 16px 0; scroll-margin: 16px; }
+.ai p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 4px; }
+.ai .ai-text { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.ai-acts { display: flex; gap: 10px; margin-top: 14px; }
+.ai-bar { height: 8px; border-radius: 8px; background: #e8ecf3; overflow: hidden; margin-bottom: 14px; }
+.ai-bar i { display: block; height: 100%; border-radius: 8px; background: var(--acc); transition: width .2s; }
+.ai-bar.waiting i { width: 35% !important; animation: ai-wait 1.4s ease-in-out infinite alternate; }
+@keyframes ai-wait { from { margin-left: 0; } to { margin-left: 65%; } }
+.ai-note { background: var(--note-bg); color: var(--note); border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: 15.5px; line-height: 1.5; }
+.ai-note.good { background: var(--ok-bg); color: var(--ok); }
+.ai-note .ic { width: 18px; height: 18px; vertical-align: -3px; }
+.rc-ideas { list-style: none; margin-top: 10px; font-size: 15px; }
+.rc-ideas li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); line-height: 1.35; }
+.rc-ideas .ic { width: 18px; height: 18px; }
+
+/* ---- one task at a time: microphone row, clock, sentence ---- */
+#steps:not(:empty) { padding-bottom: 2px; }
+.single .q > p { font-size: 20px; line-height: 1.5; }
+.single .q .choices { margin-top: 20px; gap: 10px; }
+.single .q .choice { min-height: 56px; font-size: 17px; padding: 10px 16px; gap: 14px; }
+.single .q .choice > b { width: 30px; height: 30px; font-size: 14px; }
+.single .q .typed { max-width: none; min-height: 58px; margin-top: 20px; font-size: 19px; }
+.voice { width: 100%; max-width: 420px; margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.voice > div { display: grid; justify-items: center; }
+.voice .mid { font-size: 14px; font-weight: 600; color: var(--ink-2); gap: 8px; padding: 6px 0 2px; }
+.mic { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--acc); color: #fff; transition: transform .12s, background .2s; box-shadow: 0 6px 18px rgb(24 32 47 / .18); }
+.mic .ic { width: 32px; height: 32px; }
+.mic:active { transform: scale(.94); }
+.mic.live { background: #b8241f; }
+.mic.live .ic { fill: currentColor; }
+.mic.live::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: rgb(184 36 31 / .22); transform: scale(calc(1.08 + var(--volume, 0) * .55)); transition: transform .09s linear; }
+.dock:has(.voice) { position: relative; z-index: 1; }
+.side { display: grid; justify-items: center; gap: 4px; min-width: 84px; min-height: 56px; padding: 6px; border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.side .ic { width: 26px; height: 26px; color: var(--acc); }
+@media (max-height: 700px) { .mic { width: 62px; height: 62px; } .voice .mid { gap: 5px; padding-top: 2px; } .say .stem { font-size: 24px; } }
+.btn.again .ic { color: #b8241f; }
+.dock .again + .btn.main, .dock .again + a.btn { flex: 1; }
+.say .task { margin-bottom: 22px; }
+.say .stem { font-size: 27px; line-height: 1.5; letter-spacing: -.005em; margin-bottom: 10px; }
+.say .stem b { font-weight: 700; color: var(--acc-deep); }
+.say > .muted { font-size: 17px; text-wrap: pretty; }
+.sounds { list-style: none; display: grid; gap: 10px; }
+.sounds li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 14px; background: var(--note-bg); line-height: 1.45; }
+.sounds .ipa { display: grid; place-items: center; height: 56px; border-radius: 12px; background: #fff; color: var(--note); font-size: 23px; font-weight: 600; }
+.sounds p { font-size: 15px; color: var(--ink-2); }
+.drain { height: 6px; max-width: 260px; margin: 10px auto 4px; border-radius: 6px; background: #dfe4ee; overflow: hidden; }
+.drain i { display: block; height: 100%; width: 100%; border-radius: 6px; background: var(--acc); transition: width .3s linear; }
+.goal { height: 4px; background: #e8ecf3; }
+.goal i { display: block; height: 100%; width: 0; background: var(--acc); transition: width .25s; }
+.goal i.ok { background: #35a562; }
+.areas.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.strip button::before { transition: background .2s; }
+.verdict, .sounds li, .rcard, .ideas li { animation: rise .28s ease-out both; }
+.sounds li:nth-child(2), .ideas li:nth-child(2) { animation-delay: .06s; }
+.sounds li:nth-child(n+3), .ideas li:nth-child(n+3) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
 /* ---- lessons ---- */
 .lesson { max-width: 760px; margin: auto; }
 .lesson .task { margin: 6px 0 4px; }
@@ -394,7 +473,6 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .toc { margin: 0; list-style: none; columns: 2; column-gap: 32px; }
 .toc li { break-inside: avoid; }
 .toc button { width: 100%; padding: 8px 0; min-height: 40px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
-.toc button:hover { color: var(--acc); }
 .lesson article { font-size: 17px; line-height: 1.7; margin-top: 8px; }
 .lesson article p, .lesson article li, .lesson article td { text-wrap: pretty; }
 .lesson article > * + * { margin-top: 16px; }
@@ -430,7 +508,6 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 /* ---- home ---- */
 .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
 .area { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
-.area:hover { border-color: var(--acc); }
 .area > div { flex: 1; min-width: 0; }
 .area .mark { width: 48px; height: 48px; border-radius: 14px; background: var(--acc); color: #fff; display: grid; place-items: center; flex: none; }
 .area .mark .ic { width: 25px; height: 25px; }
@@ -438,7 +515,6 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .area p { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
 .area .meter { margin-top: 12px; }
 .resume { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 20px; border-radius: 16px; background: var(--acc); color: #fff; }
-.resume:hover { background: var(--acc-deep); }
 .resume span { flex: 1; min-width: 0; font-size: 15px; }
 .resume b { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -448,8 +524,8 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
   body:not(.focus) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
   .topbar > div { padding: 0 16px; }
   .topnav { display: none; }
-  .tabbar { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--card); border-top: 1px solid var(--line); padding: 4px 4px env(safe-area-inset-bottom); }
-  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; font-size: 11.5px; letter-spacing: -.01em; white-space: nowrap; font-weight: 500; color: var(--ink-3); }
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--card); border-top: 1px solid var(--line); padding: 4px 2px env(safe-area-inset-bottom); }
+  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 7px; font-size: 11px; letter-spacing: -.02em; white-space: nowrap; font-weight: 500; color: var(--ink-3); }
   .tabbar .ic { width: 23px; height: 23px; }
   .tabbar a[aria-current] { color: var(--acc); font-weight: 600; }
   main { padding: 22px 16px 32px; }
@@ -475,11 +551,14 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 @media (min-width: 900px) { .narrow { display: none !important; } }
 
 @media (max-width: 599px) {
-  .grid, .grid.three, .quick, .areas { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .grid, .grid.three, .quick, .areas, .areas.three { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .stage { padding: 18px 14px; }
   .stage .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage .acts .btn { padding: 0 8px; }
   .stage .acts .rec { grid-column: 1 / -1; }
+  .hear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hear .btn { padding: 8px 10px; white-space: normal; line-height: 1.3; }
+  .hear > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .quick a { padding: 14px 16px; }
   .tile { padding: 15px 16px; }
   .tile p { margin-bottom: 12px; }
@@ -490,7 +569,7 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
   .area { padding: 16px; }
   .acts, .lesson .acts { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; }
   .lesson .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lesson .acts:has(:nth-child(3)) .main { grid-column: 1 / -1; }
+  .lesson .acts:has(> :last-child:nth-child(3)) .main { grid-column: 1 / -1; }   /* two rows of equal buttons need an even number */
   .acts .btn { padding: 8px 12px; }
   .rows.two { grid-template-columns: minmax(0, 1fr); }
   .toc { columns: 1; }
@@ -530,20 +609,82 @@ summary small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .picker .choices { margin: 0; gap: 8px; }
 .picker .choice { min-height: 48px; font-size: 16px; padding: 6px 12px; gap: 10px; }
 .picker .choice > b { width: 26px; height: 26px; font-size: 13px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+[data-ai=busy] :is([data-act=askTalk], [data-act=checkTalk], [data-act=checkRetell], [data-act=reviewEssay], [data-act=checkRead]) { opacity: .45; pointer-events: none; }
+
+/* ---- only with a mouse: on touch screens a tapped button would keep its hover colour ---- */
+@media (hover: hover) {
+  .topnav a:hover { color: var(--ink); }
+  .crumb:hover { color: var(--acc); }
+  a.tile:hover { border-color: var(--acc); box-shadow: 0 4px 16px rgb(24 32 47 / .07); }
+  .quick a:hover { border-color: var(--acc); }
+  .quick a.solid:hover { background: var(--acc-deep); }
+  .set:hover { border-color: var(--acc); }
+  .rows > a:hover, .rows > button:hover { background: var(--acc-bg); }
+  .btn:hover { background: #e2e7f0; }
+  .btn.main:hover { background: var(--acc-deep); }
+  .btn.plain:hover { color: var(--ink); background: #eef1f6; }
+  .btn.line:hover { background: var(--card); border-color: var(--acc); color: var(--acc-deep); }
+  .fbar .back:hover { background: #eef1f6; }
+  .choice:hover:enabled { border-color: var(--acc); }
+  .player > button:hover { background: rgb(255 255 255 / .7); }
+  .player .play:hover { background: var(--acc-deep); }
+  .stage .btn:hover { border-color: var(--acc); }
+  .stage .btn.rec:hover { background: #951b17; border-color: #951b17; }
+  .hear .btn:hover { border-color: var(--acc); }
+  .btn.rec:hover, .hear .btn.rec:hover { background: #951b17; border-color: #951b17; }
+  .mini:hover { background: var(--acc-bg); }
+  .stage .btn.main:hover { background: var(--acc-deep); border-color: var(--acc-deep); }
+  .toc button:hover { color: var(--acc); }
+  .area:hover { border-color: var(--acc); }
+  .resume:hover { background: var(--acc-deep); }
+}
+
+/* ---- study steps, recall, the way into the review ---- */
+.steps { margin: 22px 0 16px; }
+.steps .no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc-bg); color: var(--acc-deep); font-weight: 600; font-size: 15px; }
+.recall { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 14px; justify-items: start; }
+.recall textarea { width: 100%; border: 1.500px solid #b9c3d4; border-radius: 12px; padding: 12px 14px; font-size: 17px; line-height: 1.55; resize: vertical; }
+.recall blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--acc); white-space: pre-line; overflow-wrap: anywhere; }
+.ticks { list-style: none; width: 100%; }
+.ticks li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.ticks li > button:first-child { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 0; }
+.ticks i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 2px solid #b9c3d4; }
+.ticks .on i { background: var(--acc); border-color: var(--acc); color: #fff; }
+[id=bai-hoc], [id=nho-lai], [id=luyen-tap] { scroll-margin-top: calc(var(--bar) + 12px); }
+.keep { margin-top: 18px; font-size: 15px; color: var(--ink-2); }
+
+/* ---- answers by voice ---- */
+.say-line { position: relative; margin-top: 24px; }
+.say-line .typed { margin-top: 0; padding-right: 64px; }
+.say-mic { display: grid; place-items: center; border-radius: 50%; width: 46px; height: 46px; background: var(--acc-bg); color: var(--acc-deep); }
+.say-line .say-mic { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); }
+.say-mic.btn { flex: none; min-width: 0; padding: 0; border: 0; }
+.say-mic .ic { width: 23px; height: 23px; margin: 0; }
+.say-mic.live, .say-mic.btn.live { background: #b8241f; color: #fff; box-shadow: 0 0 0 calc(3px + var(--volume, 0) * 12px) rgb(184 36 31 / .22); }
+[data-ai=busy] .say-mic { opacity: .5; }
+.say-note { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.dock #voice:not(:empty) { flex: 1 0 100%; }
+.dock.mid:has(#voice) > div { flex-wrap: wrap; }
+.dock #voice > * { margin: 0; }
+.fillin.on input { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-bg); }
 </style>
 </head>
 <body data-area="home">
-<header class="topbar"><div><a class="brand" href="index.html"><b>C1–C2</b> Luyện thi tiếng Anh</a><nav class="topnav" aria-label="Các mục"><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html">Từ vựng</a><a href="cau-tao-tu-goc-tu-c1-c2.html">Cấu tạo từ</a><a href="tieng-anh-11-tu-vung-ngu-phap.html">Lớp 11</a><a href="cloze-doc-hieu-c1-c2.html">Đọc hiểu</a><a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html">Ngữ pháp</a><a href="nghe-noi-viet-c1-c2.html">Nghe nói</a></nav></div></header>
-<nav class="tabbar" aria-label="Các mục"><a href="index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a><a href="ngan-hang-1000-cau-tu-vung-word-form-nang-cao-v2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 8.5 6 13 18M5.6 14h5.8"/><circle cx="17.5" cy="15" r="3"/><path d="M20.5 12v6"/></svg>Từ vựng</a><a href="cau-tao-tu-goc-tu-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="7" rx="1.500"/><rect x="3" y="13" width="8" height="7" rx="1.500"/><rect x="13" y="13" width="8" height="7" rx="1.500"/></svg>Gốc từ</a><a href="tieng-anh-11-tu-vung-ngu-phap.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 5l9 4.500-9 4.500z"/><path d="M7 11.800V16c1.500 1.300 3.200 2 5 2s3.500-.7 5-2v-4.200M21 9.500V15"/></svg>Lớp 11</a><a href="cloze-doc-hieu-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-4.6-2-8-2v13c3.400 0 6 .4 8 2 2-1.600 4.600-2 8-2V5c-3.400 0-6 .4-8 2zM12 7v13"/></svg>Đọc</a><a href="ngu-am-ngu-phap-giao-tiep-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M13 20h7"/></svg>Ngữ pháp</a><a href="nghe-noi-viet-c1-c2.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Nghe nói</a></nav>
+<header class="topbar"><div><a class="brand" href="index.html"><b>C1–C2</b> Luyện thi tiếng Anh</a><nav class="topnav" aria-label="Các mục"><a href="index.html" data-tab="home" aria-current="page">Hôm nay</a><a href="index.html#hoc" data-tab="learn">Học</a><a href="index.html#luyen" data-tab="practise">Luyện</a><a href="luyen-tap-hang-ngay.html" data-tab="games">Trò chơi</a><a href="luyen-tap-hang-ngay.html#on-tap" data-tab="review">Ôn tập</a></nav></div></header>
+<nav class="tabbar" aria-label="Các mục"><a href="index.html" data-tab="home" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Hôm nay</a><a href="index.html#hoc" data-tab="learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 5l9 4.500-9 4.500z"/><path d="M7 11.800V16c1.500 1.300 3.200 2 5 2s3.500-.7 5-2v-4.200M21 9.500V15"/></svg>Học</a><a href="index.html#luyen" data-tab="practise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M13 20h7"/></svg>Luyện</a><a href="luyen-tap-hang-ngay.html" data-tab="games"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.500c-.3 3-1.300 4.500-3 4.500-1.500 0-2.300-2-3.500-2h-5c-1.200 0-2 2-3.500 2-1.700 0-2.700-1.500-3-4.500A4 4 0 0 1 7 8zM8 10.500v3M6.500 12h3M15.500 11.200v.1M17.500 12.800v.1"/></svg>Trò chơi</a><a href="luyen-tap-hang-ngay.html#on-tap" data-tab="review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4h4"/></svg>Ôn tập</a></nav>
 <main id="app"></main>
 <script>
 const DATA = {"title":"Slide bài giảng","lead":"Phím → sang bước tiếp theo, phím ← quay lại, phím P mở ghi chú cho người trình bày.","groups":[{"key":"lesson","name":"Cấu tạo từ và gốc từ","decks":[{"href":"slides/nen-tang.html","name":"Gốc từ, tiền tố, hậu tố","label":"Bài 1 · 15 slide"},{"href":"slides/hau-to-danh-tu.html","name":"Hậu tố tạo danh từ","label":"Bài 2 · 15 slide"},{"href":"slides/hau-to-tinh-tu-trang-tu.html","name":"Hậu tố tạo tính từ và trạng từ","label":"Bài 3 · 15 slide"},{"href":"slides/hau-to-dong-tu.html","name":"Hậu tố và tiền tố tạo động từ","label":"Bài 4 · 15 slide"},{"href":"slides/tien-to.html","name":"Tiền tố","label":"Bài 5 · 15 slide"},{"href":"slides/bien-doi-nhieu-buoc.html","name":"Biến đổi nhiều bước","label":"Bài 6 · 15 slide"},{"href":"slides/goc-tu-latin.html","name":"Gốc từ Latin","label":"Bài 7 · 15 slide"},{"href":"slides/goc-tu-hy-lap.html","name":"Gốc từ Hy Lạp","label":"Bài 8 · 15 slide"},{"href":"slides/kiem-tra-tong-hop.html","name":"Ôn tập tổng hợp","label":"Bài 9 · 15 slide"}]},{"key":"g11","name":"Từ vựng và ngữ pháp lớp 11","decks":[{"href":"slides/g11-unit-1-tu-vung.html","name":"Sức khỏe và tuổi thọ","label":"Unit 1 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-1-ngu-phap.html","name":"Quá khứ đơn và hiện tại hoàn thành","label":"Unit 1 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-2-tu-vung.html","name":"Khoảng cách thế hệ","label":"Unit 2 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-2-ngu-phap.html","name":"Must, have to, should và had better","label":"Unit 2 · Ngữ pháp · 15 slide"},{"href":"slides/g11-unit-3-tu-vung.html","name":"Thành phố tương lai","label":"Unit 3 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-3-ngu-phap.html","name":"Động từ trạng thái và động từ nối","label":"Unit 3 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-4-tu-vung.html","name":"ASEAN và Việt Nam","label":"Unit 4 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-4-ngu-phap.html","name":"Danh động từ và sự hòa hợp chủ ngữ – động từ","label":"Unit 4 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-5-tu-vung.html","name":"Sự nóng lên toàn cầu","label":"Unit 5 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-5-ngu-phap.html","name":"Mệnh đề phân từ","label":"Unit 5 · Ngữ pháp · 14 slide"},{"href":"slides/g11-unit-6-tu-vung.html","name":"Bảo tồn di sản","label":"Unit 6 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-6-ngu-phap.html","name":"Động từ nguyên mẫu có to","label":"Unit 6 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-7-tu-vung.html","name":"Lựa chọn sau phổ thông","label":"Unit 7 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-7-ngu-phap.html","name":"Danh động từ và mệnh đề phân từ hoàn thành","label":"Unit 7 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-8-tu-vung.html","name":"Sống tự lập","label":"Unit 8 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-8-ngu-phap.html","name":"Câu chẻ","label":"Unit 8 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-9-tu-vung.html","name":"Vấn đề xã hội","label":"Unit 9 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-9-ngu-phap.html","name":"Từ nối: thêm ý, đối lập, lý do, kết quả","label":"Unit 9 · Ngữ pháp · 16 slide"},{"href":"slides/g11-unit-10-tu-vung.html","name":"Hệ sinh thái","label":"Unit 10 · Từ vựng · 16 slide"},{"href":"slides/g11-unit-10-ngu-phap.html","name":"Danh từ ghép","label":"Unit 10 · Ngữ pháp · 16 slide"}]},{"key":"vocab","name":"Từ vựng và word form","decks":[{"href":"slides/tv-tinh-tu-gan-am.html","name":"Các tính từ dễ nhầm","label":"Từ dễ nhầm · 16 slide"},{"href":"slides/tv-dong-tu-danh-tu-gan-nghia.html","name":"Các động từ và danh từ dễ nhầm","label":"Từ dễ nhầm · 15 slide"},{"href":"slides/tv-ket-hop-tinh-danh.html","name":"Kết hợp tính từ và danh từ","label":"Kết hợp từ · 15 slide"},{"href":"slides/tv-ket-hop-dong-danh.html","name":"Kết hợp động từ và danh từ","label":"Kết hợp từ · 16 slide"},{"href":"slides/tv-cum-dong-tu-ba-thanh-phan.html","name":"Cụm động từ ba thành phần","label":"Cụm động từ · 16 slide"},{"href":"slides/tv-cum-dong-tu-nghia-bong.html","name":"Cụm động từ mang nghĩa bóng","label":"Cụm động từ · 15 slide"},{"href":"slides/tv-thanh-ngu-giao-tiep.html","name":"Thành ngữ về giao tiếp và tranh luận","label":"Thành ngữ · 16 slide"},{"href":"slides/tv-thanh-ngu-tam-ly.html","name":"Thành ngữ về tâm trạng và tình thế","label":"Thành ngữ · 16 slide"},{"href":"slides/tv-bien-doi-tu-loai.html","name":"Biến đổi từ loại nâng cao","label":"Biến đổi từ loại · 16 slide"},{"href":"slides/tv-tien-to-tu-ghep.html","name":"Tiền tố và từ ghép nâng cao","label":"Tiền tố và từ ghép · 16 slide"},{"href":"slides/tv-loi-dung-tu-dong-nghia.html","name":"Lỗi dùng từ và từ đồng nghĩa","label":"Lỗi dùng từ · 16 slide"}]},{"key":"grammar","name":"Ngữ âm, ngữ pháp, giao tiếp","decks":[{"href":"slides/np-trong-am.html","name":"Trọng âm của từ","label":"Trọng âm · 16 slide"},{"href":"slides/np-phat-am.html","name":"Phát âm","label":"Phát âm · 16 slide"},{"href":"slides/np-dieu-kien-gia-dinh.html","name":"Câu điều kiện, câu ước, câu giả định","label":"Chia động từ · 16 slide"},{"href":"slides/np-dao-ngu-phan-tu.html","name":"Đảo ngữ, phân từ, động từ khuyết thiếu","label":"Chia động từ · 15 slide"},{"href":"slides/np-giao-tiep.html","name":"Câu đáp trong tình huống giao tiếp","label":"Giao tiếp tình huống · 16 slide"},{"href":"slides/np-viet-lai-cau.html","name":"Viết lại câu với từ cho sẵn","label":"Viết lại câu · 16 slide"},{"href":"slides/np-tim-loi-sai.html","name":"Tìm lỗi sai trong câu","label":"Tìm lỗi sai · 16 slide"},{"href":"slides/np-cau-dong-nghia.html","name":"Câu đồng nghĩa","label":"Câu đồng nghĩa · 16 slide"}]},{"key":"reading","name":"Cloze và đọc hiểu","decks":[{"href":"slides/doc-cloze-trac-nghiem.html","name":"Cloze trắc nghiệm","label":"Cloze trắc nghiệm · 15 slide"},{"href":"slides/doc-cloze-dien-tu.html","name":"Cloze điền từ","label":"Cloze điền từ · 15 slide"},{"href":"slides/doc-cloze-word-form.html","name":"Cloze word form","label":"Cloze word form · 16 slide"},{"href":"slides/doc-true-false-not-given.html","name":"True, False, Not given","label":"True, False, Not given · 16 slide"},{"href":"slides/doc-trac-nghiem.html","name":"Đọc hiểu trắc nghiệm","label":"Đọc hiểu trắc nghiệm · 15 slide"},{"href":"slides/doc-noi-tieu-de.html","name":"Nối tiêu đề với đoạn văn","label":"Nối tiêu đề với đoạn · 15 slide"}]},{"key":"skills","name":"Nghe, nói, viết","decks":[{"href":"slides/kn-nghe.html","name":"Kỹ năng nghe: điền từ và trắc nghiệm","label":"Nghe · 15 slide"},{"href":"slides/kn-noi.html","name":"Kỹ năng nói: bố cục và mẫu câu","label":"Nói · 16 slide"},{"href":"slides/kn-viet.html","name":"Kỹ năng viết: các dạng bài","label":"Viết · 16 slide"}]}]};
+const DAILY_PAGE = "luyen-tap-hang-ngay.html";
 const SLIDES = {};
 </script>
 <script>
 // Icon paths (24×24, drawn with strokes). Used by page.js at build time and by the pages in the browser.
 const ICONS = {
+  daily: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',
+  game: '<path d="M7 8h10a4 4 0 0 1 4 4.500c-.3 3-1.300 4.500-3 4.500-1.500 0-2.300-2-3.500-2h-5c-1.200 0-2 2-3.500 2-1.700 0-2.700-1.500-3-4.500A4 4 0 0 1 7 8zM8 10.500v3M6.500 12h3M15.500 11.200v.1M17.500 12.800v.1"/>',
   home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
   vocab: '<path d="M4 18 8.5 6 13 18M5.6 14h5.8"/><circle cx="17.5" cy="15" r="3"/><path d="M20.5 12v6"/>',
   lesson: '<rect x="8" y="4" width="8" height="7" rx="1.500"/><rect x="3" y="13" width="8" height="7" rx="1.500"/><rect x="13" y="13" width="8" height="7" rx="1.500"/>',
@@ -562,6 +703,10 @@ const ICONS = {
   pause: '<path d="M8 6v12M16 6v12" stroke-width="3.500"/>',
   bulb: '<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.500-.8 1-.8 3H9.300c0-2-.2-2.500-.8-3z"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  ielts: '<path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM5 19a2 2 0 0 1 2-2h12M9 7.500h6M9 11h4"/>',
+  clock: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',
+  circle: '<circle cx="12" cy="12" r="8"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   stop: '<rect x="7" y="7" width="10" height="10" rx="1.500"/>',
 };
 if (typeof module !== 'undefined') module.exports = ICONS;
@@ -585,6 +730,7 @@ if (typeof module !== 'undefined') module.exports = { normalizeAnswer, matches, 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const LAST_KEY = 'c1c2_last_v1';   // the last set or test opened, read by the home page
 const GOOD_RATIO = 0.8;
+const MANY = 20;             // progress strips longer than this use thinner gaps
 const ACTIONS = {};
 
 const $ = (id) => document.getElementById(id);
@@ -602,10 +748,20 @@ const store = {
   },
 };
 
+/** Is a task of the listening, speaking and writing page finished? `saved`: what that page keeps for the task. */
+const isTaskDone = (saved) => !!(saved?.checked || saved?.done);
+
 /** Remembers where the student is, for "Làm tiếp" on the home page. */
 function rememberLast(title, sub) {
   const href = location.pathname.split('/').pop() + location.hash;
   store.save(LAST_KEY, { href, title, sub, area: document.body.dataset.area });
+}
+
+/** The link "Làm tiếp"; `isKnown(last)` says whether this page may offer the place where the student left. */
+function resumeCard(isKnown) {
+  const last = store.load(LAST_KEY, null);
+  if (!last || !isKnown(last)) return '';
+  return `<a class="resume" data-area="${esc(last.area)}" href="${esc(last.href)}"><span>Làm tiếp<b>${esc(last.title)}</b>${esc(last.sub)}</span>${icon('next')}</a>`;
 }
 
 // ---- building blocks ----
@@ -615,6 +771,12 @@ const seg = (act, options, value) => `<div class="seg">${options.map(([v, label]
 const fold = (title, body, open) => `<details class="fold" ${open ? 'open' : ''}><summary>${title}</summary><div>${body}</div></details>`;
 const scoreClass = (right, total) => (right / total >= GOOD_RATIO ? 'good' : 'weak');
 const scoreBadge = (right, total) => `<span class="badge ${scoreClass(right, total)}">${right}/${total} đúng</span>`;
+
+/** Progress strip: one cell per question ('' | 'picked' | 'ok' | 'bad'); a tap runs ACTIONS.goto(index). */
+function stripBar(cells, current) {
+  const cell = (cls, i) => `<button type="button" class="${cls}" data-act="goto" data-arg="${i}" aria-label="Câu ${i + 1}" ${i === current ? 'aria-current="true"' : ''}></button>`;
+  return `<nav class="strip ${cells.length > MANY ? 'many' : ''}" aria-label="Các câu trong bộ">${cells.map(cell).join('')}</nav>`;
+}
 
 /** Answer button. `state`: '' | 'picked' | 'ok' | 'bad'; a graded button shows ✓ or ✗ in place of its letter. */
 function choice(act, arg, letter, html, state, locked) {
@@ -636,7 +798,20 @@ function typedKey(accepted) {
 function vocabTable(list) {
   if (!(list || []).length) return '';
   const rows = list.map((v) => `<tr><td>${esc(v.word)}<br><span class="ipa muted" style="font-weight:400">${esc(v.ipa)}</span></td><td>${esc(v.pos)}</td><td>${esc(v.meaningVi)}</td></tr>`).join('');
-  return fold(`Từ vựng trong bài <small>${list.length} từ</small>`, `<table class="words">${rows}</table>`);
+  return fold(`Từ vựng trong bài <small>${list.length} từ</small>`, `<table class="words">${rows}</table>${keepWordsButton(list)}`);
+}
+
+/** Which of the five places the student is in, on a page that holds several. */
+function markTab(key) {
+  document.querySelectorAll('[data-tab]').forEach((a) => { if (a.dataset.tab === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+/** The study steps of a lesson. steps: [{ name, desc, badge?, act?, arg?, href? }]: a step runs an action or is a link. */
+function studySteps(steps) {
+  const row = (s, i) => {
+    const inner = `<span class="no">${i + 1}</span><span class="what"><b>${s.name}</b><span>${s.desc}</span></span>${s.badge || icon('next')}`;
+    return s.href ? `<a href="${s.href}">${inner}</a>` : `<button type="button" data-act="${s.act}" data-arg="${esc(s.arg)}">${inner}</button>`;
+  };
+  return `<div class="rows steps">${steps.map(row).join('')}</div>`;
 }
 
 // ---- screens ----
@@ -681,6 +856,16 @@ ACTIONS.pane = (key) => {
   document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.arg === key)));
 };
 
+/** The keyboard of a phone covers the lower part of the page: the work screen shrinks, so its buttons stay in sight. */
+const KEYBOARD_FROM = 120;      // pixels; the address bar of a phone is lower than this
+function fitKeyboard() {
+  const { height, scale } = visualViewport;
+  const open = scale === 1 && innerHeight - height > KEYBOARD_FROM;
+  document.documentElement.style.setProperty('--work', open ? `${height}px` : '100dvh');
+  if (open && document.body.classList.contains('focus')) window.scrollTo(0, 0);
+}
+window.visualViewport?.addEventListener('resize', fitKeyboard);
+
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (el && !el.disabled) ACTIONS[el.dataset.act]?.(el.dataset.arg, el);
@@ -691,6 +876,9 @@ function startRouting(route) {
   route();
 }
 
+/** A link to the games with one group of words (ids: make_decks.js). */
+const gamesLink = (deck) => `<a class="btn line" href="${DAILY_PAGE}#choi/${deck}">${icon('game')}<span>Trò chơi</span></a>`;
+
 /** The row of buttons under a page title: `first` (optional), then the slide decks of this lesson, part or task type (SLIDES: lib/slides.js). */
 function slideLinks(place, first = '') {
   const decks = SLIDES[place] || [];
@@ -698,8 +886,169 @@ function slideLinks(place, first = '') {
   const links = decks.map((d) => `<a class="btn line" href="${d.href}">${icon('slides')}<span>${label(d)}</span></a>`);
   return first || links.length ? `<div class="acts">${first}${links.join('')}</div>` : '';
 }
+// Seeded shuffles. The seeds must never change: a student's saved choice is an index into the shuffled options.
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/** Fisher–Yates permutation of 0..n-1. */
+function permutation(n, seed) {
+  const rnd = mulberry32(seed);
+  const order = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i -= 1) {
+    const j = Math.floor(rnd() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+if (typeof module !== 'undefined') module.exports = { permutation };
+// The memory of the whole site, loaded on every page: dates, the one review list, and how far a lesson has been studied.
+// A missed question or word of any page enters the list and comes back on later days in the review (daily.js, #on-tap).
+// Saved: REVIEW_KEY { [id]: { step, due, q? } }, id = "<area>:<question>" or a word id; `q` is a copy of the question as the
+// player (daily_play.js) shows it, so the review page needs no data of the other pages. Tests: ai/tests/daily.test.mjs.
+const REVIEW_KEY = 'c1c2_review_v1';
+const STUDY_KEY = 'c1c2_study_v1';        // { [lessonId]: { trial?: {right, total}, recall?: [numbers of the topics remembered] }, imported: { [area]: true } }
+const DAY_MS = 86400000;
+const REVIEW_DAYS = [1, 3, 7, 16];        // days until the next question; after the last one the entry leaves the list
+const REVIEW_LIMIT = 300;                 // copies kept on a device; the best known ones make room first
+const REVIEW_SIZE = 12;                   // questions in one review
+const KNOWN_STEP = 2;                     // a word answered right at the first meeting is asked once more after a week
+
+const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+const dayTime = (key) => Date.parse(`${key}T00:00:00Z`);
+const addDays = (key, n) => new Date(dayTime(key) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** The list after an answer. A miss starts over; a right answer moves an entry on only when it was due.
+    `meet`: a word the student meets for the first time and knows is listed too. */
+function reviewAfter(list, id, isRight, today, meet = false) {
+  const next = { ...list };
+  const old = next[id];
+  const put = (step) => { next[id] = { ...old, step, due: addDays(today, REVIEW_DAYS[step]) }; };
+  if (!isRight) put(0);
+  else if (!old && meet) put(KNOWN_STEP);
+  else if (old && old.due <= today) { if (old.step + 1 < REVIEW_DAYS.length) put(old.step + 1); else delete next[id]; }
+  return next;
+}
+/** What is due, least known first. */
+const dueWords = (list, today) => Object.keys(list).filter((id) => list[id].due <= today).sort((a, b) => list[a].step - list[b].step || list[a].due.localeCompare(list[b].due));
+/** Keeps the list within REVIEW_LIMIT. */
+function trimReview(list) {
+  const ids = Object.keys(list);
+  if (ids.length <= REVIEW_LIMIT) return list;
+  const keep = ids.sort((a, b) => list[a].step - list[b].step).slice(0, REVIEW_LIMIT);
+  return Object.fromEntries(keep.map((id) => [id, list[id]]));
+}
+
+// ---- used by the pages ----
+const loadReview = () => store.load(REVIEW_KEY, {});
+const saveReview = (list) => store.save(REVIEW_KEY, trimReview(list));
+const dueToday = () => dueWords(loadReview(), dayKey());
+/** Every graded answer passes here. `q`: the copy of the question, see the top of this file. */
+function noteAnswer(id, isRight, q, meet) {
+  const list = reviewAfter(loadReview(), id, isRight, dayKey(), meet);
+  if (list[id] && q) list[id].q = q;
+  saveReview(list);
+}
+const isListed = (id) => !!loadReview()[id];
+
+const studyOf = (lessonId) => store.load(STUDY_KEY, {})[lessonId] || {};
+function saveStudy(lessonId, patch) {
+  const all = store.load(STUDY_KEY, {});
+  store.save(STUDY_KEY, { ...all, [lessonId]: { ...all[lessonId], ...patch } });
+}
+
+// ---- words of a passage ----
+const MEANINGS = 4;
+const SAME_STEM = 4;                      // letters; "composed" next to "composure" would be a trap, not a question
+const SAME_MEANING = 0.34;                // two meanings sharing more words than this could both be right
+const meaningWords = (s) => new Set(s.toLowerCase().match(/[\p{L}]+/gu) || []);
+function isClose(a, b) {
+  const [x, y] = [meaningWords(a.vi), meaningWords(b.vi)];
+  return (a.alike || []).some((g) => (b.alike || []).includes(g)) || a.word.slice(0, SAME_STEM) === b.word.slice(0, SAME_STEM) || [...x].filter((w) => y.has(w)).length / Math.min(x.size, y.size) > SAME_MEANING;
+}
+/** Words whose meaning cannot be mistaken for that of `word`, in a fixed order for a seed. */
+const otherWords = (word, words, count, seed) => permutation(words.length, seed).map((i) => words[i]).filter((w) => w.id !== word.id && !isClose(w, word)).slice(0, count);
+const textSeed = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+/** "Which meaning?" for a word { id, word, vi }: the question part shared by the daily page and the passages. */
+function meaningQuestion(w, pool, seed) {
+  const list = [w, ...otherWords(w, pool, MEANINGS - 1, seed)];
+  const order = permutation(list.length, seed + 1);
+  return { kind: 'mc', key: w.word, task: 'Chọn nghĩa đúng của từ.', prompt: `<b class="bigword" lang="en">${esc(w.word)}</b>`, options: order.map((i) => esc(list[i].vi)), correct: order.indexOf(0) };
+}
+const passageWord = (v) => ({ id: `word:${v.word}`, word: v.word, vi: v.meaningVi, ipa: v.ipa });
+let shownWords = [];
+/** The button under the words of a passage or a listening text. */
+function keepWordsButton(vocab) {
+  shownWords = vocab.map(passageWord);
+  const listed = shownWords.every((w) => isListed(w.id));
+  return `<p class="keep">${listed ? 'Các từ này đã có trong Ôn tập.' : button('keepWords', '', 'Đưa các từ này vào Ôn tập', 'btn small')}</p>`;
+}
+ACTIONS.keepWords = (_, el) => {
+  shownWords.forEach((w) => { if (!isListed(w.id)) noteAnswer(w.id, false, { ...meaningQuestion(w, shownWords, textSeed(w.word)), why: `<p><span class="ipa muted">${esc(w.ipa || '')}</span> ${esc(w.vi)}</p>` }); });
+  el.parentElement.textContent = 'Đã đưa vào Ôn tập. Các em sẽ gặp lại các từ này từ ngày mai.';
+};
+/** Under a graded question: when it comes back, or a way to list a lucky guess. */
+function reviewLine(id, isRight) {
+  if (!isRight) return '<p class="keep">Câu này sẽ quay lại trong Ôn tập vào ngày mai.</p>';
+  return `<p class="keep">${isListed(id) ? 'Câu này đang có trong Ôn tập.' : button('keepQuestion', '', 'Chưa chắc, cho ôn lại câu này', 'link')}</p>`;
+}
+
+// ---- the study steps every lesson and chapter shares: try, read, recall, practise ----
+const TRIAL_SIZE = 5;
+const partBadge = (done, total, unit) => (done ? `<span class="badge ${done === total ? 'good' : 'now'}">${done}/${total} ${unit}</span>` : '');
+/** plan: { id, topics: [{ id, text }], trialHref, read, done, total, unit }. The page has the parts #bai-hoc, #nho-lai and #luyen-tap. */
+function lessonSteps({ id, topics, trialHref, read, done, total, unit }) {
+  const { trial, recall } = studyOf(id);
+  return [
+    { name: 'Thử trước khi học', desc: `${TRIAL_SIZE} câu, không tính điểm`, href: trialHref, badge: trial && `<span class="badge">${trial.right}/${trial.total} đúng</span>` },
+    { name: 'Đọc bài học', desc: read, act: 'jump', arg: 'bai-hoc' },
+    { name: 'Tự nhớ lại', desc: 'Viết lại những gì đã nhớ, rồi so với bài học', act: 'jump', arg: 'nho-lai', badge: recall && partBadge(recall.length, topics.length, 'mục') },
+    { name: 'Luyện tập', desc: 'Áp dụng những gì vừa học', act: 'jump', arg: 'luyen-tap', badge: partBadge(done, total, unit) },
+  ];
+}
+/** Free recall: the student writes first; only then the topics appear, to be ticked and compared.
+    plan: { id, topics: [{ id, text }], ask? }; `id` of a topic is the place on the page to read it again. */
+const recallPlans = {};
+function recallBox(plan) {
+  recallPlans[plan.id] = plan;
+  const { recall } = studyOf(plan.id);
+  const ask = plan.ask || 'Không nhìn lên bài học, các em viết lại các ý chính đã nhớ được. Viết bằng tiếng Việt cũng được.';
+  return `<section class="recall" id="recall">${recall ? recallList(plan, recall) : `<p>${ask}</p>
+    <textarea id="recall-text" rows="5" aria-label="Những gì đã nhớ"></textarea>${button('compare', plan.id, 'So với bài học', 'btn main')}`}</section>`;
+}
+function recallList(plan, ticked) {
+  const row = ({ id, text }, i) => {
+    const on = ticked.includes(i);
+    return `<li>${button('tick', `${plan.id}/${i}`, `<i>${on ? icon('check') : ''}</i><span>${text}</span>`, on ? 'on' : '')}${on ? '' : button('jump', id, 'Đọc lại', 'link')}</li>`;
+  };
+  return `<p>Đánh dấu các mục đã nhớ được. Với mục chưa nhớ, các em đọc lại rồi thử lần nữa.</p><ul class="ticks">${plan.topics.map(row).join('')}</ul>${button('recallAgain', plan.id, 'Viết lại từ đầu', 'btn small')}`;
+}
+Object.assign(ACTIONS, {
+  jump(id) { $(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  compare(id) {
+    const text = $('recall-text').value;
+    if (!text.trim()) { $('recall-text').focus(); return; }
+    saveStudy(id, { recall: [] });
+    $('recall').innerHTML = `<blockquote>${esc(text)}</blockquote>${recallList(recallPlans[id], [])}`;
+  },
+  tick(arg) {
+    const [id, n] = arg.split('/');
+    const old = studyOf(id).recall || [];
+    const recall = old.includes(Number(n)) ? old.filter((x) => x !== Number(n)) : [...old, Number(n)];
+    saveStudy(id, { recall });
+    const written = $('recall').querySelector('blockquote')?.outerHTML || '';
+    $('recall').innerHTML = written + recallList(recallPlans[id], recall);
+  },
+  recallAgain(id) { saveStudy(id, { recall: undefined }); $('recall').outerHTML = recallBox(recallPlans[id]); },
+});
 // The summary card a student photographs and sends to the teacher: name, part, score, first-try score, time, mistakes.
-// Used by session.js (question sets), practice.js (cloze, reading), wsl.js (listening) and lesson.js (a whole lesson).
+// Used by session.js (question sets), practice.js (cloze, reading), the wsl_*.js screens and lesson.js (a whole lesson).
 // Saved attempts: { [key]: { first: {right, total}, tries, at } }; the name is typed once and kept on this device.
 const ATTEMPTS_KEY = 'c1c2_attempts_v1';
 const STUDENT_KEY = 'c1c2_student_v1';
@@ -725,20 +1074,27 @@ function attemptLine(log, peeked) {
   if (peeked) parts.push(`Xem đáp án trước: ${peeked} câu`);
   return `<p class="rc-facts">${parts.join(' · ')}${parts.length ? '<br>' : ''}${log ? `Hoàn thành lúc ${timeText(log.at)}` : `Xem lúc ${timeText(Date.now())}`}</p>`;
 }
-function mistakeList(items) {
+function mistakeList(items, columns = ['Đã trả lời', 'Đáp án']) {
   const wrong = items.filter((x) => !x.ok);
   if (!wrong.length) return '';
   const rows = wrong.slice(0, MAX_MISTAKES).map((x) => `<li><b>${x.n}</b><span lang="en"><s>${x.said || 'bỏ trống'}</s></span><span lang="en">${x.answer}</span></li>`).join('');
   const rest = wrong.length - MAX_MISTAKES;
-  return `<ul class="rc-wrong ${wrong.length >= TIGHT_FROM ? 'tight' : ''}"><li class="rc-cols"><b>Câu</b><span>Đã trả lời</span><span>Đáp án</span></li>${rows}</ul>${rest > 0 ? `<p class="rc-facts">và ${rest} câu sai khác</p>` : ''}`;
+  return `<ul class="rc-wrong ${wrong.length >= TIGHT_FROM ? 'tight' : ''}"><li class="rc-cols"><b>Câu</b>${columns.map((c) => `<span>${c}</span>`).join('')}</li>${rows}</ul>${rest > 0 ? `<p class="rc-facts">và ${rest} câu sai khác</p>` : ''}`;
 }
 
-/** One set or test. items: [{ n, ok, said, answer }], `said` and `answer` already as HTML. */
-function reportCard({ title, sub, items, key, peeked = 0 }) {
-  const right = items.filter((x) => x.ok).length;
+/** One set or test. items: [{ n, ok, said, answer }], `said` and `answer` already as HTML. `score` when it does not count
+    whole questions (words of a dictation); `columns` are the names of the two columns of the mistakes. */
+function reportCard({ title, sub, items, key, peeked = 0, columns, unit = 'câu đúng', score = { right: items.filter((x) => x.ok).length, total: items.length } }) {
   const marks = items.map((x) => `<i class="${x.ok ? 'ok' : 'bad'}">${x.n}</i>`).join('');
-  return `<section class="rcard">${cardHead(title, sub)}<div class="rc-score">${right}<small>/${items.length} câu đúng</small></div>
-    ${attemptLine(attempts[key], peeked)}<div class="rc-marks">${marks}</div>${mistakeList(items)}</section>`;
+  return `<section class="rcard">${cardHead(title, sub)}<div class="rc-score">${score.right}<small>/${score.total} ${score.unit || unit}</small></div>
+    ${attemptLine(attempts[key], peeked)}<div class="rc-marks">${marks}</div>${mistakeList(items, columns)}</section>`;
+}
+/** Open work (a talk, a retelling, an essay): a few facts, then one line per idea. items: [{ ok, text }], `score` like "3/4". */
+function workCard({ title, sub, score, unit, facts, items, at = Date.now() }) {
+  const [main, total] = String(score).split('/');
+  const rows = items.map((x) => `<li class="${x.ok ? 'ok' : ''}">${icon(x.ok ? 'check' : 'circle')}<span>${x.text}</span></li>`).join('');
+  return `<section class="rcard">${cardHead(title, sub)}<div class="rc-score">${main}<small>${total ? `/${total}` : ''} ${unit}</small></div>
+    <p class="rc-facts">${facts.length ? `${facts.join(' · ')}<br>` : ''}Hoàn thành lúc ${timeText(at)}</p>${rows ? `<ul class="rc-ideas">${rows}</ul>` : ''}</section>`;
 }
 /** A whole lesson, one line per part. parts: [{ name, done, right, total, key }]. */
 function lessonReport({ title, sub, parts }) {
